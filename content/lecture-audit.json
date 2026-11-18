@@ -7,6 +7,7 @@
     "airline-demand",
     "segmentation",
     "app-fare",
+    "pricing-strategies",
     "decision-support",
     "gantt",
     "lp-components",
@@ -23,6 +24,14 @@
     "nutrient-shadow",
     "new-product",
     "technology",
+    "rhs-algebra",
+    "rhs-worked-examples",
+    "standard-form",
+    "simplex-algebra",
+    "simplex-tableau",
+    "lp-matrices",
+    "rank-and-basis",
+    "basic-solutions",
     "spreadsheet",
     "reports",
     "aircraft",
@@ -42,9 +51,13 @@
     "cash-flow",
     "dea",
     "uncertain-returns",
-    "rhs-algebra",
-    "rhs-worked-examples",
-    "pricing-strategies"
+    "quarterly-financing",
+    "midterm-transport",
+    "midterm-financing",
+    "past-exam-cakes",
+    "past-exam-max-simplex",
+    "past-exam-min-simplex",
+    "past-exam-formulation"
   ],
   "findings": [
     {
@@ -96,6 +109,26 @@
       "topic": "modeling-examples",
       "source": "chapter04-2.pdf:3-32",
       "resolution": "Separated visible problem data from derived formulations and solutions. Stated continuous-variable, unused-supply, inventory-boundary, D-maturity and CCR choices. Kept incomplete B probabilities unresolved."
+    },
+    {
+      "topic": "simplex",
+      "source": "Board notes · pre-midterm class, early November 2026 (12 supplied photos; exact class date not recorded)",
+      "resolution": "Recreated both O–A–B and O–C–B paths, ratio tests and objective certificates; preserved the positive reduced-cost convention."
+    },
+    {
+      "topic": "basic-solutions",
+      "source": "Board notes · 18 November 2026 (8 supplied photos)",
+      "resolution": "Distinguished an invertible basis from a feasible basic solution; basic variables can be zero. Corrected objective-direction inconsistency in the board partition."
+    },
+    {
+      "topic": "quarterly-financing",
+      "source": "Board notes · 18 November 2026 (8 supplied photos); Midterm Exam.zip/Q2_cashflow.lp",
+      "resolution": "All eight time-boundary equations and repayment multipliers agree. Kept source money scale unspecified; solved independently."
+    },
+    {
+      "topic": "exam-review",
+      "source": "Midterm Exam.zip; 正式.pdf",
+      "resolution": "Separated newly released current models from the paper explicitly dated 2025. No personal assessment data used."
     }
   ],
   "limits": "An audit of saved files cannot recover explanations delivered orally or equations written during class. The source-page inventory is not a promise of exam coverage.",
@@ -136,5 +169,17 @@
       "a2-claims": "The official key’s page-3 chart swaps the coordinates of the workstation/error corner: it should be (34.444444,5.555556), not (5.55,34.45). Its optimum cost label $1,735.97 should round to $1,735.98. These corrections follow direct substitution into the printed model. The same chart’s nonoptimal-corner cost shown as $2,437.9 is $2,437.777778, or $2,437.78 to cents.",
       "a3-bradley": "The official key’s “corn >= $520” condition means all-corn is an optimal plan, not necessarily the only optimal plan. Uniqueness requires a strict increase above $520."
     }
+  },
+  "boardAndExamReview": {
+    "date": "2026-11-18",
+    "scope": "20 supplied board photos; Homework 7; newly available official keys for Homework 4–6; older 2025 exam; newly synchronized current midterm solution archive.",
+    "notes": [
+      "Early-November photo batch is pre-midterm; exact class date not asserted. Second batch is dated 18 November by the user.",
+      "No new deck was present after successful Learn sync on 18 November. This supports using board notes but does not establish that the lecturer will never use presentations again.",
+      "Basis definitions are transcribed from the board; basic-solution enumeration, reduced-cost derivation, degeneracy and anti-cycling discussion are explicitly added explanations.",
+      "The board’s partitioned objective appears to say min despite the maximization pottery objective. Reordering columns does not reverse the objective; retained maximization and explained that fact.",
+      "Current midterm transportation conditions come from the released workbook. Only solution files, not a current question paper, were found.",
+      "No personal submissions or assessment results are included. Original photos remain outside the public repository."
+    ]
   }
 }

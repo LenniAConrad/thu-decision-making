@@ -1266,7 +1266,8 @@
           }
         ],
         "sources": [
-          "Assignment 6.pdf:2-4"
+          "Assignment 6.pdf:2-4",
+          "Decision_Making.pdf · page 2"
         ],
         "notation": {
           "caption": "Symbols and units in this lesson",
@@ -1322,7 +1323,10 @@
           }
         ],
         "sources": [
-          "Assignment 6.pdf:2-4"
+          "Assignment 6.pdf:2-4",
+          "Decision_Making.pdf · page 2",
+          "Decision_Making.pdf · page 3",
+          "Decision_Making.pdf · page 4"
         ],
         "notation": {
           "caption": "Symbols and units in this lesson",
@@ -1385,6 +1389,483 @@
             }
           ]
         }
+      }
+    ]
+  },
+  {
+    "id": "simplex",
+    "title": "Solve an LP by the simplex method",
+    "subtitle": "Board notes · early November and 18 November",
+    "outcomes": [
+      "Convert inequalities to standard form and follow the pottery pivots in algebra and tableaux.",
+      "Read matrices, remove redundant rows and distinguish a basis from a basic feasible solution."
+    ],
+    "topics": [
+      {
+        "id": "standard-form",
+        "title": "Standard form: turn limits into equations",
+        "body": "Simplex needs equations so that one variable can be exchanged for another without breaking a resource balance. Start with the pottery model: choose bowls \\(x_1\\) and mugs \\(x_2\\) to maximize daily profit \\(40x_1+50x_2\\). Labor is limited to 40 hours and clay to 120 pounds.\n$$x_1+2x_2+x_3=40,\\qquad4x_1+3x_2+x_4=120,\\qquad x_1,x_2,x_3,x_4\\ge0.$$\nThe slack variables \\(x_3\\) and \\(x_4\\) measure unused labor and clay. Add a nonnegative slack to a “no more than” constraint; subtract a nonnegative surplus from an “at least” constraint. A slack or surplus is an accounting quantity, not an extra product, so its original objective coefficient is zero.\nThe convention here is to maximize a linear objective, use equality constraints, and require all variables and right-hand sides to be nonnegative. Other books may use a different standard-form convention.",
+        "sections": [
+          {
+            "title": "Surplus, negative right-hand sides and minimization",
+            "body": "For \\(x_1+x_2\\ge2\\), introduce \\(x_5\\ge0\\) and write \\(x_1+x_2-x_5=2\\). For \\(x_1-5x_2\\ge-5\\), first multiply both sides by −1, reversing the inequality: \\(-x_1+5x_2\\le5\\). Then add \\(x_6\\ge0\\) to obtain \\(-x_1+5x_2+x_6=5\\).\nTo minimize \\(c^Tx\\), maximize \\(-c^Tx\\) and negate the final objective value when returning to the original question. The superscript T means transpose. If an original variable may be negative, represent it as the difference of two nonnegative variables. An equality or a surplus row does not automatically provide a feasible starting slack basis; a suitable basis or a Phase I procedure may be needed."
+          }
+        ],
+        "sources": [
+          "Board notes · pre-midterm class, early November 2026 (12 supplied photos; exact class date not recorded)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2\\)",
+              "Bowls and mugs produced, respectively",
+              "products per day"
+            ],
+            [
+              "\\(x_3,x_4\\)",
+              "Unused labor and clay, respectively",
+              "hours; pounds"
+            ],
+            [
+              "\\(Z\\)",
+              "Total pottery profit",
+              "dollars per day"
+            ]
+          ]
+        },
+        "equationWords": {
+          "x_1+2x_2+x_3=40,\\qquad4x_1+3x_2+x_4=120,\\qquad x_1,x_2,x_3,x_4\\ge0.": "\\begin{gathered}\\text{bowls}+2\\text{ mugs}+\\text{unused labor}=40,\\\\4\\text{ bowls}+3\\text{ mugs}+\\text{unused clay}=120,\\\\\\text{all production and unused resources}\\ge0.\\end{gathered}"
+        }
+      },
+      {
+        "id": "simplex-algebra",
+        "title": "Simplex by algebra: improve one feasible plan at a time",
+        "body": "Begin with no production. In the variable order \\((x_1,x_2,x_3,x_4)\\), the starting plan is \\((0,0,40,120)\\) and profit is zero. Keep bowls at zero and increase mugs. The balances give \\(x_3=40-2x_2\\) and \\(x_4=120-3x_2\\). Nonnegative slacks require \\(x_2\\le20\\) and \\(x_2\\le40\\). The smaller bound wins: make 20 mugs, use all labor and leave 60 pounds of clay. Profit becomes $1,000.\nAt this point mugs and unused clay are determined by the two variables currently set to zero:\n$$x_2=20-0.5x_1-0.5x_3,\\qquad x_4=60-2.5x_1+1.5x_3.$$\n$$Z=1000+15x_1-25x_3.$$\nIncreasing bowls raises profit by $15 per unit while unused labor stays zero. Keeping both remaining variables nonnegative limits bowls to 40 from the first equation and 24 from the second. Therefore increase bowls to 24. This produces 8 mugs, with both slacks zero, and profit $1,360.\nNow rewrite in terms of the slacks:\n$$x_1=24+0.6x_3-0.4x_4,\\qquad x_2=8-0.8x_3+0.2x_4.$$\n$$Z=1360-16x_3-6x_4.$$\nBoth zero-valued variables have negative profit coefficients. Any feasible nonnegative choice of them gives profit no greater than $1,360, so this plan is optimal. The points in the graph use bowls on the horizontal axis and mugs on the vertical axis.",
+        "sections": [
+          {
+            "title": "A different first choice reaches the same optimum",
+            "body": "Instead increase bowls from the origin while mugs stay zero. Labor gives \\(x_1\\le40\\) and clay gives \\(x_1\\le30\\), so stop at 30 bowls and no mugs. In all four variables this is \\((30,0,10,0)\\) and profit is $1,200.\nExpress bowls and unused labor in terms of mugs and unused clay: \\(x_1=30-0.75x_2-0.25x_4\\) and \\(x_3=10-1.25x_2+0.25x_4\\). Profit becomes \\(Z=1200+20x_2-10x_4\\). With unused clay held at zero, the bounds on mugs are 40 and 8, so increase mugs to 8. The result is again 24 bowls, 8 mugs, profit $1,360.\nThus one route is origin → 20 mugs → optimum; the other is origin → 30 bowls → optimum. A positive objective coefficient identifies an improving direction, but the allowable movement is determined by feasibility."
+          }
+        ],
+        "sources": [
+          "Board notes · pre-midterm class, early November 2026 (12 supplied photos; exact class date not recorded)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2\\)",
+              "Bowls and mugs produced, respectively",
+              "products per day"
+            ],
+            [
+              "\\(x_3,x_4\\)",
+              "Unused labor and clay, respectively",
+              "hours; pounds"
+            ],
+            [
+              "\\(Z\\)",
+              "Total pottery profit",
+              "dollars per day"
+            ]
+          ]
+        },
+        "equationWords": {
+          "x_2=20-0.5x_1-0.5x_3,\\qquad x_4=60-2.5x_1+1.5x_3.": "\\begin{gathered}\\text{mugs}=20-0.5\\text{ bowls}-0.5\\text{ unused labor},\\\\\\text{unused clay}=60-2.5\\text{ bowls}+1.5\\text{ unused labor}.\\end{gathered}",
+          "Z=1000+15x_1-25x_3.": "\\text{profit}=1000+15\\text{ bowls}-25\\text{ unused labor}.",
+          "x_1=24+0.6x_3-0.4x_4,\\qquad x_2=8-0.8x_3+0.2x_4.": "\\begin{gathered}\\text{bowls}=24+0.6\\text{ unused labor}-0.4\\text{ unused clay},\\\\\\text{mugs}=8-0.8\\text{ unused labor}+0.2\\text{ unused clay}.\\end{gathered}",
+          "Z=1360-16x_3-6x_4.": "\\text{profit}=1360-16\\text{ unused labor}-6\\text{ unused clay}."
+        },
+        "tables": [
+          {
+            "caption": "The two simplex paths",
+            "headers": [
+              "Point",
+              "Bowls",
+              "Mugs",
+              "Unused labor (hours)",
+              "Unused clay (lb)",
+              "Profit ($)"
+            ],
+            "rows": [
+              [
+                "O",
+                0,
+                0,
+                40,
+                120,
+                0
+              ],
+              [
+                "A",
+                0,
+                20,
+                0,
+                60,
+                1000
+              ],
+              [
+                "C",
+                30,
+                0,
+                10,
+                0,
+                1200
+              ],
+              [
+                "B",
+                24,
+                8,
+                0,
+                0,
+                1360
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "simplex-tableau",
+        "title": "The tableau: organize the same algebra into rows",
+        "body": "A tableau stores all balance equations in one table. The RHS column gives current basic-variable values. The basic variables have unit columns: one entry is 1 and every other entry is 0. Variables outside the basis are set to zero when reading the current plan.\nHere the final row contains reduced costs using the convention \\(Z=Z_0+\\sum_j r_jx_j\\). For maximization, a positive reduced cost can improve profit. Some textbooks negate this row, so their entering signs are reversed.\nAt the initial plan, choose mugs \\(x_2\\) to enter. Divide RHS values by positive entries in that column: \\(40/2=20\\) and \\(120/3=40\\). The smallest ratio selects the labor row, so unused labor \\(x_3\\) leaves. Divide the pivot row by 2, then eliminate that column from every other row, including the objective row.\nIn the second tableau, bowls \\(x_1\\) have reduced cost 15. The ratios are \\(20/0.5=40\\) and \\(60/2.5=24\\). Unused clay \\(x_4\\) leaves. Divide its row by 2.5 and eliminate the bowls column elsewhere. The final reduced costs are 0, 0, −16 and −6, with profit $1,360.\nA zero or negative coefficient in the entering column does not impose an upper step limit. If no positive coefficient exists for an improving entering variable, the current feasible LP is unbounded in that direction. These tables use equations with all variable terms on the left; solving a row for its basic variable reverses the signs of its nonbasic terms.",
+        "sections": [],
+        "sources": [
+          "Board notes · pre-midterm class, early November 2026 (12 supplied photos; exact class date not recorded)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2\\)",
+              "Bowls and mugs produced, respectively",
+              "products per day"
+            ],
+            [
+              "\\(x_3,x_4\\)",
+              "Unused labor and clay, respectively",
+              "hours; pounds"
+            ],
+            [
+              "\\(Z\\)",
+              "Total pottery profit",
+              "dollars per day"
+            ],
+            [
+              "\\(r_j,Z_0\\)",
+              "Reduced cost of variable j; current objective value",
+              "dollars per unit; dollars"
+            ]
+          ]
+        },
+        "equationWords": {},
+        "tables": [
+          {
+            "caption": "Initial tableau",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_3\\)",
+                "40",
+                "1",
+                "2",
+                "1",
+                "0"
+              ],
+              [
+                "\\(x_4\\)",
+                "120",
+                "4",
+                "3",
+                "0",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 0",
+                "—",
+                "40",
+                "50",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 1: x2 enters; x3 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_2\\)",
+                "20",
+                "1/2",
+                "1",
+                "1/2",
+                "0"
+              ],
+              [
+                "\\(x_4\\)",
+                "60",
+                "5/2",
+                "0",
+                "-3/2",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 1000",
+                "—",
+                "15",
+                "0",
+                "-25",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 2: x1 enters; x4 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_2\\)",
+                "8",
+                "0",
+                "1",
+                "4/5",
+                "-1/5"
+              ],
+              [
+                "\\(x_1\\)",
+                "24",
+                "1",
+                "0",
+                "-3/5",
+                "2/5"
+              ],
+              [
+                "Reduced cost; objective 1360",
+                "—",
+                "0",
+                "0",
+                "-16",
+                "-6"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lp-matrices",
+        "title": "Read the matrix notation without losing the model",
+        "body": "A matrix groups the resource coefficients into one rectangular array. There are \\(m\\) equality constraints and \\(n\\) nonnegative variables. Matrix \\(A\\) has \\(m\\) rows and \\(n\\) columns; \\(x\\) is an \\(n\\)-entry column of decisions, \\(b\\) an \\(m\\)-entry column of right-hand sides, and \\(c\\) the \\(n\\) objective coefficients.\n$$\\max c^Tx,\\qquad Ax=b,\\qquad x\\ge0.$$\nFor the pottery model, \\(m=2\\) and \\(n=4\\). The coefficient matrix is \\(A=\\begin{pmatrix}1&2&1&0\\\\4&3&0&1\\end{pmatrix}\\), the objective column is \\(c=(40,50,0,0)^T\\), and \\(b=(40,120)^T\\).\nThe column \\(A_j\\) contains the coefficients of variable \\(x_j\\) across every constraint: \\(A_j=(a_{1j},\\ldots,a_{mj})^T\\). A row contains the coefficients of all variables in one constraint: \\((a_{i1},\\ldots,a_{in})\\). The first subscript is always the row and the second the column.\nMatrix multiplication means taking each column times its variable and adding the results: \\(Ax=A_1x_1+\\cdots+A_nx_n\\). Each resulting entry is one resource balance. Constraint rows can have different physical units, so a slack keeps the units of its own row. The statement \\(b\\ge0\\) means every RHS is nonnegative.",
+        "sections": [],
+        "sources": [
+          "Board notes · 18 November 2026 (8 supplied photos)",
+          "Board notes · pre-midterm class, early November 2026 (12 supplied photos; exact class date not recorded)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(m,n\\)",
+              "Number of independent equality rows; number of variables",
+              "counts"
+            ],
+            [
+              "\\(A,a_{ij},A_j\\)",
+              "Coefficient matrix; row-i/column-j entry; variable-j column",
+              "resource per unit of variable"
+            ],
+            [
+              "\\(x,b,c\\)",
+              "Variable, RHS and objective-coefficient columns",
+              "model-dependent units"
+            ],
+            [
+              "\\(T\\)",
+              "Transpose, which changes a column into a row",
+              "notation"
+            ]
+          ]
+        },
+        "equationWords": {
+          "\\max c^Tx,\\qquad Ax=b,\\qquad x\\ge0.": "\\begin{gathered}\\max\\ \\text{sum of objective coefficient times variable},\\\\\\text{resource coefficient matrix}\\times\\text{variable column}=\\text{RHS column},\\\\\\text{every variable}\\ge0.\\end{gathered}"
+        }
+      },
+      {
+        "id": "rank-and-basis",
+        "title": "Independent rows and a basis of columns",
+        "body": "A basis selects enough independent columns to determine a plan. First make sure the equality rows provide independent information. The rank is the number of independent rows, equivalently the number of independent columns. Gaussian elimination uses row operations to reveal that number.\nConsider \\(A=\\begin{pmatrix}1&1\\\\2&1\\\\3&2\\end{pmatrix}\\) and \\(b=(2,3,5)^T\\). The third equation is the sum of the first two. Subtract twice row 1 from row 2 and three times row 1 from row 3; the last two coefficient rows both become \\((0,-1)\\). Negate row 2, then eliminate its entry from rows 1 and 3. The final coefficient rows are \\((1,0)\\), \\((0,1)\\) and \\((0,0)\\). The transformed RHS is \\((1,1,0)^T\\). Thus the last equation is redundant and can be removed.\nApply every row operation to the RHS as well. A zero coefficient row with a nonzero RHS would mean infeasibility, not redundancy. For example, replacing the original third RHS 5 by 6 produces a contradiction.\nAfter redundant rows are removed, assume \\(A\\) has row rank \\(m\\) and \\(n\\ge m\\). Choose \\(m\\) columns and form an \\(m\\times m\\) square matrix \\(B\\). It is a basis only if it is invertible, which means full rank. The remaining columns form \\(N\\).\nFor pottery, \\([A_3\\ A_4]\\) is the identity and hence a basis. \\([A_1\\ A_2]=\\begin{pmatrix}1&2\\\\4&3\\end{pmatrix}\\) is also a basis: eliminating 4 times its first row from its second gives \\((0,-5)\\), so neither pivot is zero. Another basis is \\([A_1\\ A_4]=\\begin{pmatrix}1&0\\\\4&1\\end{pmatrix}\\), whose remaining columns are \\(N=[A_2\\ A_3]=\\begin{pmatrix}2&1\\\\3&0\\end{pmatrix}\\).\nThere are \\(\\binom{n}{m}\\) candidate column subsets. In this particular two-row, four-column model all six candidates are invertible. In a general model some candidate subsets are singular, so the binomial coefficient is only an upper bound on the number of bases.",
+        "sections": [],
+        "sources": [
+          "Board notes · 18 November 2026 (8 supplied photos)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(A,B,N\\)",
+              "Full coefficient matrix; selected basis; remaining columns",
+              "matrices"
+            ],
+            [
+              "\\(m,n\\)",
+              "Independent rows; total columns",
+              "counts"
+            ],
+            [
+              "\\(A_j\\)",
+              "Column corresponding to variable j",
+              "column of resource coefficients"
+            ],
+            [
+              "\\(b\\)",
+              "Right-hand-side column",
+              "resource quantities"
+            ]
+          ]
+        },
+        "equationWords": {}
+      },
+      {
+        "id": "basic-solutions",
+        "title": "Basic variables, feasibility and the link to corners",
+        "body": "A basic variable is one whose column belongs to the selected basis. A nonbasic variable is one whose column does not. This classification depends on the basis, not on whether the current value happens to be positive. Split decisions and objective coefficients in exactly the same order as the columns: \\(x_B,x_N,c_B,c_N\\).\nFor example, if \\(B=[A_1\\ A_4]\\), then \\(x_B=(x_1,x_4)^T\\), \\(x_N=(x_2,x_3)^T\\), \\(c_B=(40,0)^T\\) and \\(c_N=(50,0)^T\\). The original pottery objective still maximizes profit; rearranging variables does not change maximization into minimization.\nThe following derived continuation connects these definitions to the simplex calculations. Split the balance into \\(Bx_B+Nx_N=b\\). Set \\(x_N=0\\) and solve:\n$$x_B=B^{-1}b,\\qquad x_N=0.$$\nThis is a basic solution. It is a basic feasible solution only when every basic value is nonnegative. With \\(B=[A_1\\ A_4]\\), setting mugs and unused labor to zero gives 40 bowls and −40 pounds of unused clay. The matrix is a valid basis but its basic solution is infeasible.\nAt the optimum, \\(B=[A_1\\ A_2]\\) gives 24 bowls and 8 mugs, with both slacks nonbasic and zero. A basic variable may also be zero; that situation is called degeneracy. Thus “the variables that are positive” and “the basic variables” are not interchangeable definitions.",
+        "sections": [
+          {
+            "title": "Why the final reduced costs certify the pottery optimum",
+            "body": "The inverse basis also writes \\(x_B=B^{-1}b-B^{-1}Nx_N\\). Substituting into the objective gives \\(Z=c_B^TB^{-1}b+(c_N^T-c_B^TB^{-1}N)x_N\\). The bracketed row is the reduced-cost row for nonbasic variables.\nFor the optimal pottery basis the row is \\((-16,-6)\\), and \\(x_N=(x_3,x_4)^T\\ge0\\). Profit cannot exceed $1,360. This is the algebra behind the stopping rule. A feasible pivot preserves the equations and nonnegativity. Degenerate pivots can leave the objective unchanged; termination in general needs an anti-cycling rule such as Bland’s rule. The table below lists all six pottery bases, including the infeasible ones."
+          }
+        ],
+        "sources": [
+          "Board notes · 18 November 2026 (8 supplied photos)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(B,N\\)",
+              "Basis matrix and nonbasic columns, in selected order",
+              "matrices"
+            ],
+            [
+              "\\(x_B,x_N\\)",
+              "Basic and nonbasic variable columns",
+              "production and slack units"
+            ],
+            [
+              "\\(c_B,c_N\\)",
+              "Corresponding objective coefficients",
+              "profit per unit"
+            ],
+            [
+              "\\(B^{-1}b\\)",
+              "Unique basic values when nonbasic variables are zero",
+              "variable units"
+            ]
+          ]
+        },
+        "equationWords": {
+          "x_B=B^{-1}b,\\qquad x_N=0.": "\\text{basic values}=\\text{inverse basis}\\times\\text{RHS},\\qquad\\text{nonbasic values}=0."
+        },
+        "tables": [
+          {
+            "caption": "All six pottery basic solutions",
+            "headers": [
+              "Basis columns",
+              "Full plan (bowls, mugs, labor slack, clay slack)",
+              "Feasible?",
+              "Profit if feasible ($)"
+            ],
+            "rows": [
+              [
+                "1, 2",
+                "24, 8, 0, 0",
+                "Yes",
+                "1360"
+              ],
+              [
+                "1, 3",
+                "30, 0, 10, 0",
+                "Yes",
+                "1200"
+              ],
+              [
+                "1, 4",
+                "40, 0, 0, −40",
+                "No",
+                "—"
+              ],
+              [
+                "2, 3",
+                "0, 40, −40, 0",
+                "No",
+                "—"
+              ],
+              [
+                "2, 4",
+                "0, 20, 0, 60",
+                "Yes",
+                "1000"
+              ],
+              [
+                "3, 4",
+                "0, 0, 40, 120",
+                "Yes",
+                "0"
+              ]
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2479,6 +2960,133 @@
             ]
           ]
         }
+      },
+      {
+        "id": "quarterly-financing",
+        "title": "Quarterly financing: borrow, deposit and carry cash",
+        "body": "A firm must pay bills before some receipts arrive. A cheap annual plan must meet each payment on its actual date; a positive annual cash total alone is not enough. Choose one long-term loan at the start of the year, short-term loans for individual quarters, deposits within quarters, and cash carried between quarters.\nLet \\(L\\) be the long-term principal. It costs 1% interest each quarter, with principal repaid at the end of quarter 4. Let \\(S_i\\) be the short loan taken at the beginning of quarter \\(i\\); repay 101.5% of it at that quarter’s end. Deposit \\(D_i\\) at the start of the quarter and receive 100.5% back at its end. Let \\(C_i\\) be uninvested cash at the end of that quarter. All these amounts are nonnegative.\nThe beginning-of-quarter payments \\((p_1,p_2,p_3,p_4)\\) are 10, 8, 5 and 6 money units. The end-of-quarter receipts \\((q_1,q_2,q_3,q_4)\\) are 5, 6, 4 and 20 in the same units. No starting cash is included in this model. Keep the original problem’s money scale; these numbers alone do not establish whether a unit is a dollar or a thousand dollars.\n$$\\min K=0.04L+0.015\\sum_{i=1}^{4}S_i-0.005\\sum_{i=1}^{4}D_i.$$\nThe 4% long-loan charge is four separate 1% interest payments, not a compounded annual rate. Principal repayments belong in cash balances, not in an interest-only objective. Deposit principal is also returned; the objective subtracts only the 0.5% interest earned.",
+        "sections": [
+          {
+            "title": "Beginning-of-quarter balances",
+            "body": "$$L+S_1=10+D_1,\\qquad C_{i-1}+S_i=p_i+D_i\\quad(i=2,3,4).$$\nIn quarter 1 the long loan and short loan pay the bill and fund any deposit. Later, cash left from the preceding quarter plus the new short loan pays the new bill and deposit. An ending receipt cannot fund that same quarter’s beginning payment."
+          },
+          {
+            "title": "End-of-quarter balances",
+            "body": "$$q_i+1.005D_i=0.01L+1.015S_i+C_i\\quad(i=1,2,3).$$\nAt the end of quarter 4 repay long-term principal as well as its final interest:\n$$20+1.005D_4=1.01L+1.015S_4+C_4.$$\nRequire \\(L,S_i,D_i,C_i\\ge0\\) for all four quarters. Nonnegative cash prevents a hidden overdraft. There is no additional minimum terminal cash constraint in the released LP; do not invent one."
+          },
+          {
+            "title": "Derived numerical check of the released model",
+            "body": "An independent continuous LP solve gives long-term borrowing \\(L\\approx12.246668500\\) and net interest cost \\(K\\approx0.523438870\\) in the model’s money units. The schedule below is rounded for reading; use the balances with unrounded values when checking. The result is a mathematical example, not a personal financing recommendation.\nBecause total receipts exceed total operating payments by 6, summing all balances gives \\(C_4=6-K\\). This reconciles the final cash of about 5.476561130 with the objective.\nBorrowing and depositing simultaneously is allowed in the written LP. Short loans cost more than deposits earn, but the long loan spans all four quarters and may leave money to deposit temporarily. Do not forbid these flows unless the problem explicitly does."
+          }
+        ],
+        "sources": [
+          "Board notes · 18 November 2026 (8 supplied photos)",
+          "Midterm Exam.zip · Q2_cashflow.lp (released solution model, synchronized 18 November 2026)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(L\\)",
+              "Long-term principal borrowed at the start of quarter 1",
+              "money units of the problem"
+            ],
+            [
+              "\\(S_i\\)",
+              "One-quarter loan taken at the start of quarter i",
+              "money units"
+            ],
+            [
+              "\\(D_i\\)",
+              "Deposit made at the start of quarter i",
+              "money units"
+            ],
+            [
+              "\\(C_i\\)",
+              "Uninvested cash held at the end of quarter i",
+              "money units"
+            ],
+            [
+              "\\(i\\)",
+              "Quarter number, from 1 to 4",
+              "time index"
+            ],
+            [
+              "\\(K\\)",
+              "Annual loan interest minus deposit interest",
+              "money units"
+            ],
+            [
+              "\\(p_i,q_i\\)",
+              "Beginning payment and ending receipt for quarter i",
+              "money units"
+            ]
+          ]
+        },
+        "equationWords": {
+          "\\min K=0.04L+0.015\\sum_{i=1}^{4}S_i-0.005\\sum_{i=1}^{4}D_i.": "\\min\\ \\text{net financing cost}=0.04\\text{ long-term loan}+0.015\\sum_{i=1}^{4}\\text{short loan in quarter }i-0.005\\sum_{i=1}^{4}\\text{deposit in quarter }i.",
+          "L+S_1=10+D_1,\\qquad C_{i-1}+S_i=p_i+D_i\\quad(i=2,3,4).": "\\begin{gathered}\\text{long loan}+\\text{Q1 short loan}=10+\\text{Q1 deposit},\\\\\\text{previous end cash}+\\text{current short loan}=\\text{current beginning bill}+\\text{current deposit}\\quad(i=2,3,4).\\end{gathered}",
+          "q_i+1.005D_i=0.01L+1.015S_i+C_i\\quad(i=1,2,3).": "\\text{ending receipt}+1.005\\text{ deposit}=0.01\\text{ long loan}+1.015\\text{ short loan}+\\text{end cash}\\quad(i=1,2,3).",
+          "20+1.005D_4=1.01L+1.015S_4+C_4.": "20+1.005\\text{ Q4 deposit}=1.01\\text{ long loan}+1.015\\text{ Q4 short loan}+\\text{Q4 end cash}."
+        },
+        "tables": [
+          {
+            "caption": "Quarterly cash schedule · independently solved",
+            "headers": [
+              "Quarter",
+              "Short loan",
+              "Deposit",
+              "End cash",
+              "Beginning payment",
+              "Ending receipt"
+            ],
+            "rows": [
+              [
+                1,
+                "0",
+                "2.246668500",
+                "7.135435158",
+                10,
+                5
+              ],
+              [
+                2,
+                "0.864564842",
+                "0",
+                "5",
+                8,
+                6
+              ],
+              [
+                3,
+                "0",
+                "0",
+                "3.877533315",
+                5,
+                4
+              ],
+              [
+                4,
+                "2.122466685",
+                "0",
+                "5.476561130",
+                6,
+                20
+              ]
+            ]
+          }
+        ],
+        "downloads": [
+          {
+            "title": "Download the released cash-flow LP model",
+            "href": "assets/examples/midterm-cashflow.lp"
+          }
+        ]
       }
     ]
   },
@@ -3041,10 +3649,16 @@
           {
             "title": "One derived optimal plan",
             "body": "Ship five Phoenix engines and ten Seattle engines to Louisville, twenty St. Louis engines to Charlotte, and ten Detroit engines to Greensboro. All other arcs carry zero. Cost is 5(5) + 6(10) + 4(20) + 3(10) = 195 hundred dollars = $19,500. Demand totals only 45 against total capacity 75; adding fictitious real-customer demand or forcing equality on every plant would change the problem."
+          },
+          {
+            "title": "Official formulation cross-check · 18 November",
+            "body": "The newly available official Problem Set 4 key confirms the formulation above. Numerical optimization results remain independently derived; the key supplies models rather than a numerical answer for every part. Equivalent variable orderings and an explicit common cultivated fraction represent the same constraints."
           }
         ],
         "sources": [
-          "Homework 4.pdf · page 2 (official problem a; derived solution)"
+          "Homework 4.pdf · page 2 (official problem a; derived solution)",
+          "Decision_Making--2c78b355b9.pdf · page 2",
+          "Decision_Making--2c78b355b9.pdf · page 3"
         ],
         "tables": [
           {
@@ -3166,10 +3780,15 @@
           {
             "title": "Derived solution",
             "body": "One optimum is \\(a = 3.75\\), \\(b = 2.5\\), \\(s = 5\\), d = 0, yielding \\(1,500 + 2,000 + 1,500 = 5,000\\) yuan. Process 1 is full; Process 2 uses 21.25 of 25 hours. Substituting these quantities checks that the plan is feasible."
+          },
+          {
+            "title": "Official formulation cross-check · 18 November",
+            "body": "The newly available official Problem Set 4 key confirms the formulation above. Numerical optimization results remain independently derived; the key supplies models rather than a numerical answer for every part. Equivalent variable orderings and an explicit common cultivated fraction represent the same constraints."
           }
         ],
         "sources": [
-          "Homework 4.pdf · page 2 (official problem b; derived solution)"
+          "Homework 4.pdf · page 2 (official problem b; derived solution)",
+          "Decision_Making--2c78b355b9.pdf · page 3"
         ],
         "notation": {
           "caption": "Symbols and units in this lesson",
@@ -3212,10 +3831,15 @@
           {
             "title": "One derived optimum",
             "body": "Use \\(t = 1\\), planting 900 total acres of corn, 700 of peas, and 400 of soybeans. The table is one feasible distribution; many equally profitable distributions across plots exist. Profit is 900(600) + 700(450) + 400(300) = $975,000. Every plot is fully cultivated, so the equal-proportion and minimum-cultivation requirements both hold."
+          },
+          {
+            "title": "Official formulation cross-check · 18 November",
+            "body": "The newly available official Problem Set 4 key confirms the formulation above. Numerical optimization results remain independently derived; the key supplies models rather than a numerical answer for every part. Equivalent variable orderings and an explicit common cultivated fraction represent the same constraints."
           }
         ],
         "sources": [
-          "Homework 4.pdf · page 3 (official problem c; derived solution)"
+          "Homework 4.pdf · page 3 (official problem c; derived solution)",
+          "Decision_Making--2c78b355b9.pdf · page 4"
         ],
         "tables": [
           {
@@ -3305,10 +3929,15 @@
           {
             "title": "Derived solution",
             "body": "Invest $10,000 in loyalty and $40,000 in marketing, with zero in baking and supplier contracts. Annual return is $8,600 and year-end principal plus return is $58,600. Marketing dominates the other optional investments; the binding loyalty minimum is the only reason not to allocate everything to marketing. The zero baking allocation respects an upper bound, not a minimum."
+          },
+          {
+            "title": "Official formulation cross-check · 18 November",
+            "body": "The newly available official Problem Set 4 key confirms the formulation above. Numerical optimization results remain independently derived; the key supplies models rather than a numerical answer for every part. Equivalent variable orderings and an explicit common cultivated fraction represent the same constraints."
           }
         ],
         "sources": [
-          "Homework 4.pdf · page 3 (official problem d; derived solution)"
+          "Homework 4.pdf · page 3 (official problem d; derived solution)",
+          "Decision_Making--2c78b355b9.pdf · page 5"
         ],
         "notation": {
           "caption": "Symbols and units in this lesson",
@@ -3348,10 +3977,16 @@
           {
             "title": "Derived optimal schedule",
             "body": "The schedule below meets all demand. Its regular-production cost is 1,770(120) = $212,400, subcontracting cost is 130(180) = $23,400, and inventory cost is (\\(120 + 250\\))\\((15) = \\$5,550\\), for a total minimum cost of $241,350. The earlier inventory substitutes for more expensive subcontracting in quarter 4. "
+          },
+          {
+            "title": "Official formulation cross-check · 18 November",
+            "body": "The newly available official Problem Set 4 key confirms the formulation above. Numerical optimization results remain independently derived; the key supplies models rather than a numerical answer for every part. Equivalent variable orderings and an explicit common cultivated fraction represent the same constraints."
           }
         ],
         "sources": [
-          "Homework 4.pdf · pages 3-4 (official problem e; derived solution)"
+          "Homework 4.pdf · pages 3-4 (official problem e; derived solution)",
+          "Decision_Making--2c78b355b9.pdf · page 5",
+          "Decision_Making--2c78b355b9.pdf · page 6"
         ],
         "tables": [
           {
@@ -3439,7 +4074,7 @@
       {
         "id": "a5-dea",
         "title": "Assignment 5: rank six companies with DEA",
-        "body": "Compare each company with combinations of the others. Be clear about the efficiency model you choose: a score of one can create a tie, rather than a complete ranking from best to worst.\nEach company uses fixed assets, working capital and employees to produce output value and profit-and-tax. The question asks for relative input-to-output efficiency. The assignment does not select a DEA returns-to-scale convention; this worked solution explicitly uses the input-oriented constant-returns CCR model. Related topic: Data envelopment analysis. This is a derived solution verified in COPT and independently with HiGHS, not an official answer key.",
+        "body": "Compare each company with combinations of the others. Be clear about the efficiency model you choose: a score of one can create a tie, rather than a complete ranking from best to worst.\nEach company uses fixed assets, working capital and employees to produce output value and profit-and-tax. The question asks for relative input-to-output efficiency. The official answer key now specifies the input-oriented constant-returns CCR model, matching the convention used here. Related topic: Data envelopment analysis. The independently verified results agree with the official answer key published for this problem.",
         "sections": [
           {
             "title": "Input-oriented envelopment formulation",
@@ -3448,10 +4083,15 @@
           {
             "title": "Equivalent weight formulation and ranking",
             "body": "Choose nonnegative output weights \\(u_{1}\\),\\(u_{2}\\) and input weights \\(v_{1}\\),\\(v_{2}\\),\\(v_{3}\\). For company o maximize \\(u_{1}\\)*y1o + \\(u_{2}\\)*y2o, normalize \\(v_{1}\\)*x1o + \\(v_{2}\\)*x2o + \\(v_{3}\\)*x3o = 1, and require every company's weighted output minus weighted input to be <= 0. Each company chooses its most favorable admissible weights. Both LP forms give the same scores.\n$$A=B=C=E=F>D,\\qquad\\theta_D=959/1824\\approx0.525767544.$$\nD's reference uses \\(\\lambda_E = 217/1824\\) and \\(\\lambda_F = 973/1824\\), with all other weights zero. Its radial input saving is 47.4232%. The five score-one companies remain tied; a stricter ordering would require an additional method or restrictions not specified in the assignment."
+          },
+          {
+            "title": "Official key confirmation · 18 November",
+            "body": "The key reports the same five efficient companies tied at one, with company D at approximately 0.525768. It explicitly includes an upper bound of one on the evaluated input factor; this does not change the optimum because self-reference already supplies a feasible value of one."
           }
         ],
         "sources": [
-          "Assignment5.pdf · page 1 (official problem 1; derived solution)"
+          "Assignment5.pdf · page 1 (official problem 1; derived solution)",
+          "Assignment5_Answer.pdf · page 1"
         ],
         "tables": [
           {
@@ -3591,11 +4231,16 @@
           {
             "title": "Derived COPT result",
             "body": "Invest nothing in municipal bonds or CDs, about $38,181.82 in treasury bills and $31,818.18 in the stock fund. The annual return is $6,618.181818, or 9.454545% of capital. Its year-end value including principal is $76,618.181818. Treasury bills dominate CDs, and stock dominates municipal bonds without relaxing any constraints. The ratio \\(x_{3} \\ge  1.2x4\\) then binds. Check the allocation against each investment rule."
+          },
+          {
+            "title": "What the official key verifies",
+            "body": "The official key confirms the blending and transshipment formulations, but refers numerical COPT solutions and Allen’s investment to a separate code file. That separate code file was not present in the synchronized material inventory. The runnable code and numerical results provided here are companion derivations."
           }
         ],
         "sources": [
           "Assignment5.pdf · page 2 (official problem 2)",
-          "chapter04-2.pdf · pages 8-9 (investment data and model-summary context)"
+          "chapter04-2.pdf · pages 8-9 (investment data and model-summary context)",
+          "Assignment5_Answer.pdf · page 2"
         ],
         "downloads": [
           {
@@ -3645,10 +4290,15 @@
           {
             "title": "A short optimality bound",
             "body": "Let a,b,c be total feedstock purchases. Adding the sulfur rows yields \\(0.07QP \\le  0.10a + 0.03b - 0.07c\\). Therefore profit <= \\(36a + 28b + 14c \\le  36\\)(4000) + 28(5000) + 14(3500) = 333000. The feasible reported allocation attains the bound."
+          },
+          {
+            "title": "What the official key verifies",
+            "body": "The official key confirms the blending and transshipment formulations, but refers numerical COPT solutions and Allen’s investment to a separate code file. That separate code file was not present in the synchronized material inventory. The runnable code and numerical results provided here are companion derivations."
           }
         ],
         "sources": [
-          "Assignment5.pdf · page 2 (official problem 3; derived COPT solution)"
+          "Assignment5.pdf · page 2 (official problem 3; derived COPT solution)",
+          "Assignment5_Answer.pdf · page 2"
         ],
         "tables": [
           {
@@ -3745,10 +4395,15 @@
           {
             "title": "Why the minimum is attained",
             "body": "Ignoring capacities, the cheapest full routes to C1,C2,C3 cost $13,$11,$13. Markets C2 and C3 need 1,100 units, but T2 carries at most 850. At least 250 of those units must use T1 at an extra cost of at least $4 each. Every feasible plan therefore costs at least 13(500) + 11(650) + 13(450) + 4(250) = $20,500. The reported plan attains that bound. The 250 T1 units for C2 and C3 can be divided differently while preserving this cost, so optimal flows are not unique."
+          },
+          {
+            "title": "What the official key verifies",
+            "body": "The official key confirms the blending and transshipment formulations, but refers numerical COPT solutions and Allen’s investment to a separate code file. That separate code file was not present in the synchronized material inventory. The runnable code and numerical results provided here are companion derivations."
           }
         ],
         "sources": [
-          "Assignment5.pdf · page 2 (official problem 4; derived COPT solution)"
+          "Assignment5.pdf · page 2 (official problem 4; derived COPT solution)",
+          "Assignment5_Answer.pdf · page 3"
         ],
         "tables": [
           {
@@ -3881,10 +4536,17 @@
           {
             "title": "Assignment 6 submission requirements",
             "body": "Submit a PDF of your answers and the Excel file(s) packaged together in one ZIP archive. Include the current feasible region, the complete shadow-price graph, algebraic verification and Excel Solver verification. Due 23:59 on 3 November 2026 (course time). Generate the required Solver reports in Excel before submitting your work."
+          },
+          {
+            "title": "Official solution cross-check · 18 November",
+            "body": "The released 11-page Problem Set 6 solution confirms all five RHS regimes, the optimal quantities, the objective values and the interior marginal values used here. Its verification tables give the same interior sample points. At a breakpoint the adjacent formulas agree in value, but their slopes need not agree. The key’s tables are not a substitute for an actual Excel Sensitivity Report."
           }
         ],
         "sources": [
-          "Assignment 6.pdf:5"
+          "Assignment 6.pdf:5",
+          "Decision_Making.pdf · page 5",
+          "Decision_Making.pdf · page 6",
+          "Decision_Making.pdf · page 7"
         ],
         "tables": [
           {
@@ -4075,10 +4737,18 @@
           {
             "title": "Assignment 6 submission requirements",
             "body": "Submit a PDF of your answers and the Excel file(s) packaged together in one ZIP archive. Include the current feasible region, the complete shadow-price graph, algebraic verification and Excel Solver verification. Due 23:59 on 3 November 2026 (course time). Generate the required Solver reports in Excel before submitting your work."
+          },
+          {
+            "title": "Official solution cross-check · 18 November",
+            "body": "The released 11-page Problem Set 6 solution confirms all five RHS regimes, the optimal quantities, the objective values and the interior marginal values used here. Its verification tables give the same interior sample points. At a breakpoint the adjacent formulas agree in value, but their slopes need not agree. The key’s tables are not a substitute for an actual Excel Sensitivity Report."
           }
         ],
         "sources": [
-          "Assignment 6.pdf:6"
+          "Assignment 6.pdf:6",
+          "Decision_Making.pdf · page 8",
+          "Decision_Making.pdf · page 9",
+          "Decision_Making.pdf · page 10",
+          "Decision_Making.pdf · page 11"
         ],
         "tables": [
           {
@@ -4233,6 +4903,946 @@
             }
           ]
         }
+      },
+      {
+        "id": "a7-three-products",
+        "title": "Assignment 7: a third pottery product",
+        "body": "Problem Set 7 asks for standard form, algebraic simplex and tableau simplex. It was due 17 November 2026 at 23:59. Its instructions exclude it from the midterm and include it in the final exam.\nThere are three nonnegative production decisions \\(x_1,x_2,x_3\\). Profit coefficients are 40, 50 and 30; the resource rows are \\(x_1+2x_2+1.2x_3\\le40\\) and \\(4x_1+3x_2+2x_3\\le120\\). Preserve the coefficient 1.2 exactly.\nAdd slack \\(x_4\\) to the first resource and \\(x_5\\) to the second:\n$$\\max Z=40x_1+50x_2+30x_3,\\quad x_1+2x_2+1.2x_3+x_4=40,\\quad4x_1+3x_2+2x_3+x_5=120,\\quad x\\ge0.$$\nThe starting plan is \\((0,0,0,40,120)\\). Let \\(x_2\\) enter: ratios 20 and 40 make \\(x_4\\) leave. This gives \\(x_2=20-0.5x_1-0.6x_3-0.5x_4\\), \\(x_5=60-2.5x_1-0.2x_3+1.5x_4\\) and \\(Z=1000+15x_1-25x_4\\).\nNext \\(x_1\\) enters; the positive ratios are 40 and 24, so \\(x_5\\) leaves. Solve the two equalities for \\(x_1,x_2\\) in terms of \\(x_3,x_4,x_5\\): \\(x_1=24-0.08x_3+0.6x_4-0.4x_5\\) and \\(x_2=8-0.56x_3-0.8x_4+0.2x_5\\). The objective is \\(Z=1360-1.2x_3-16x_4-6x_5\\).\nAll nonbasic reduced costs are negative. Therefore the unique optimal production mix is 24 units of product 1, 8 units of product 2 and none of product 3, with profit 1,360 and both resource slacks zero.",
+        "sections": [],
+        "sources": [
+          "Assignment7.pdf · page 1; independently derived simplex solutions",
+          "Assignment7.pdf · page 1"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2,x_3\\)",
+              "Amounts of products 1, 2 and 3",
+              "production units"
+            ],
+            [
+              "\\(x_4,x_5\\)",
+              "Unused resource 1 and resource 2",
+              "resource units"
+            ],
+            [
+              "\\(Z\\)",
+              "Total profit",
+              "money units"
+            ]
+          ]
+        },
+        "equationWords": {
+          "\\max Z=40x_1+50x_2+30x_3,\\quad x_1+2x_2+1.2x_3+x_4=40,\\quad4x_1+3x_2+2x_3+x_5=120,\\quad x\\ge0.": "\\begin{gathered}\\max\\ \\text{profit}=40\\text{ product 1}+50\\text{ product 2}+30\\text{ product 3},\\\\\\text{product 1}+2\\text{ product 2}+1.2\\text{ product 3}+\\text{slack 1}=40,\\\\4\\text{ product 1}+3\\text{ product 2}+2\\text{ product 3}+\\text{slack 2}=120,\\\\\\text{all production and slacks}\\ge0.\\end{gathered}"
+        },
+        "tables": [
+          {
+            "caption": "Initial tableau",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_4\\)",
+                "40",
+                "1",
+                "2",
+                "6/5",
+                "1",
+                "0"
+              ],
+              [
+                "\\(x_5\\)",
+                "120",
+                "4",
+                "3",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 0",
+                "—",
+                "40",
+                "50",
+                "30",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 1: x2 enters; x4 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_2\\)",
+                "20",
+                "1/2",
+                "1",
+                "3/5",
+                "1/2",
+                "0"
+              ],
+              [
+                "\\(x_5\\)",
+                "60",
+                "5/2",
+                "0",
+                "1/5",
+                "-3/2",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 1000",
+                "—",
+                "15",
+                "0",
+                "0",
+                "-25",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 2: x1 enters; x5 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_2\\)",
+                "8",
+                "0",
+                "1",
+                "14/25",
+                "4/5",
+                "-1/5"
+              ],
+              [
+                "\\(x_1\\)",
+                "24",
+                "1",
+                "0",
+                "2/25",
+                "-3/5",
+                "2/5"
+              ],
+              [
+                "Reduced cost; objective 1360",
+                "—",
+                "0",
+                "0",
+                "-6/5",
+                "-16",
+                "-6"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a7-workshops",
+        "title": "Assignment 7: three workshops and two products",
+        "body": "Let \\(x_1\\) count doors and \\(x_2\\) count windows. The profit is \\(300x_1+500x_2\\), with \\(x_1\\le4\\), \\(2x_2\\le12\\), \\(3x_1+2x_2\\le18\\) and nonnegative production.\nAdd \\(x_3,x_4,x_5\\ge0\\) to those three resource rows. Start with all production zero and slacks 4, 12 and 18. Bring in windows: the positive ratios are \\(12/2=6\\) and \\(18/2=9\\), so the second-row slack \\(x_4\\) leaves.\nAt this plan \\(x_2=6-0.5x_4\\), \\(x_3=4-x_1\\), \\(x_5=6-3x_1+x_4\\) and \\(Z=3000+300x_1-250x_4\\). Doors enter; their limits are 4 and 2, so \\(x_5\\) leaves.\nThe final dictionary is \\(x_1=2+x_4/3-x_5/3\\), \\(x_2=6-x_4/2\\) and \\(x_3=2-x_4/3+x_5/3\\). Profit is \\(Z=3600-150x_4-100x_5\\). Thus make 2 doors and 6 windows for $3,600, leaving 2 hours in workshop 1 and no slack in workshops 2 and 3. The nonbasic coefficients certify optimality.",
+        "sections": [],
+        "sources": [
+          "Assignment7.pdf · page 1; independently derived simplex solutions",
+          "Assignment7.pdf · page 1"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2\\)",
+              "Doors and windows produced",
+              "products"
+            ],
+            [
+              "\\(x_3,x_4,x_5\\)",
+              "Unused workshop time in rows 1, 2 and 3",
+              "hours"
+            ],
+            [
+              "\\(Z\\)",
+              "Total profit",
+              "dollars"
+            ]
+          ]
+        },
+        "equationWords": {},
+        "tables": [
+          {
+            "caption": "Initial tableau",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_3\\)",
+                "4",
+                "1",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "\\(x_4\\)",
+                "12",
+                "0",
+                "2",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "\\(x_5\\)",
+                "18",
+                "3",
+                "2",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 0",
+                "—",
+                "300",
+                "500",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 1: x2 enters; x4 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_3\\)",
+                "4",
+                "1",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "\\(x_2\\)",
+                "6",
+                "0",
+                "1",
+                "0",
+                "1/2",
+                "0"
+              ],
+              [
+                "\\(x_5\\)",
+                "6",
+                "3",
+                "0",
+                "0",
+                "-1",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 3000",
+                "—",
+                "300",
+                "0",
+                "0",
+                "-250",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 2: x1 enters; x5 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_3\\)",
+                "2",
+                "0",
+                "0",
+                "1",
+                "1/3",
+                "-1/3"
+              ],
+              [
+                "\\(x_2\\)",
+                "6",
+                "0",
+                "1",
+                "0",
+                "1/2",
+                "0"
+              ],
+              [
+                "\\(x_1\\)",
+                "2",
+                "1",
+                "0",
+                "0",
+                "-1/3",
+                "1/3"
+              ],
+              [
+                "Reduced cost; objective 3600",
+                "—",
+                "0",
+                "0",
+                "0",
+                "-150",
+                "-100"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exam-review",
+    "title": "Review the midterm and older exam practice",
+    "subtitle": "Midterm completed · released solutions and older paper",
+    "outcomes": [
+      "Rebuild the released transportation and financing models with their timing and quantity conventions.",
+      "Use the separately dated 2025 paper to practice sensitivity, simplex and formulation."
+    ],
+    "topics": [
+      {
+        "id": "midterm-transport",
+        "title": "Current midterm: transportation with losses and retained stock",
+        "body": "The midterm has taken place. This review restates the model in the newly released transportation solution workbook. A separate current-year question paper was not found in the synchronized files, so the conditions below are identified as reconstructed from that model. They are distinct from the older paper dated 5 November 2025.\nShip television sets from Jinan, Zhengzhou and Hangzhou to Beijing, Wuhan and Shanghai. Let \\(x_{ij}\\ge0\\) be the number dispatched from source \\(i\\) to destination \\(j\\). Shipment quantities are continuous in the released Solver model. Costs are RMB per dispatched set. Supplies are 300, 200 and 200; delivered demands are at least 150, 250 and 180.\nOnly 95% of the Jinan-to-Beijing dispatch arrives usable. Supply and cost count all dispatched sets, but Beijing demand counts only the usable 95% on that route. The retention row requires Zhengzhou to keep at least 20% of the number it ships: \\(1.2(x_{2A}+x_{2B}+x_{2C})\\le200\\). This is different from keeping 20% of its original stock, which would imply a different capacity.\n$$\\min Z=8x_{1A}+17x_{1B}+15x_{1C}+12x_{2A}+9x_{2B}+16x_{2C}+18x_{3A}+14x_{3B}+7x_{3C}.$$\nSupply rows are \\(\\sum_jx_{1j}\\le300\\), \\(1.2\\sum_jx_{2j}\\le200\\) and \\(\\sum_jx_{3j}\\le200\\). Demand rows are \\(0.95x_{1A}+x_{2A}+x_{3A}\\ge150\\), \\(x_{1B}+x_{2B}+x_{3B}\\ge250\\) and \\(x_{1C}+x_{2C}+x_{3C}\\ge180\\). Every shipment is nonnegative.\nThe released optimal dispatch is shown below and independently verified: \\(x_{1A}=3000/19\\), \\(x_{1B}=190/3\\), \\(x_{2B}=500/3\\), \\(x_{3B}=20\\) and \\(x_{3C}=180\\), with all other routes zero. Minimum shipping cost is \\(306650/57\\approx5379.824561\\) RMB. Beijing receives \\(0.95(3000/19)=150\\) usable sets; Wuhan receives 250 and Shanghai 180.\nJinan leaves about 78.771930 sets unused. Zhengzhou ships \\(500/3\\) sets and retains \\(100/3\\), exactly 20% of dispatch. Hangzhou uses its full 200. The workbook contains genuine Excel Answer and Sensitivity reports; the independent check here does not pretend to be a new Excel run.",
+        "sections": [
+          {
+            "title": "Interpret the released sensitivity report",
+            "body": "Beijing, Wuhan and Shanghai demand shadow prices are approximately 8.421053, 17 and 10 RMB per extra usable set. Jinan capacity has zero shadow price; Hangzhou capacity has value −3 RMB per extra unit in this minimization problem. The Zhengzhou row \\(1.2\\sum_jx_{2j}\\le200\\) has shadow price −6.666667 per extra unit of its RHS, not per extra dispatched set.\nThese prices apply one RHS at a time within the reported range. In particular the current shipment set remains optimal for Beijing demand from 0 to about 224.833333, Wuhan demand from about 186.666667 to 328.771930, Shanghai demand from about 116.666667 to 200, Hangzhou supply from 180 to about 263.333333, and the Zhengzhou RHS from about 105.473684 to 276. Do not multiply a local price through a change outside its range."
+          }
+        ],
+        "sources": [
+          "Midterm Exam.zip · Q1_transportation.xlsx · Transportation sheet; released model and Solver reports, synchronized 18 November 2026"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(i,j\\)",
+              "Source index 1–3; destination A–C",
+              "route labels"
+            ],
+            [
+              "\\(x_{ij}\\)",
+              "Sets dispatched on a route, before damage",
+              "TV sets"
+            ],
+            [
+              "\\(Z\\)",
+              "Total shipping cost",
+              "RMB"
+            ]
+          ]
+        },
+        "equationWords": {
+          "\\min Z=8x_{1A}+17x_{1B}+15x_{1C}+12x_{2A}+9x_{2B}+16x_{2C}+18x_{3A}+14x_{3B}+7x_{3C}.": "\\begin{aligned}\\min\\ \\text{cost}={}&8\\text{ Jinan to Beijing}+17\\text{ Jinan to Wuhan}+15\\text{ Jinan to Shanghai}\\\\&+12\\text{ Zhengzhou to Beijing}+9\\text{ Zhengzhou to Wuhan}+16\\text{ Zhengzhou to Shanghai}\\\\&+18\\text{ Hangzhou to Beijing}+14\\text{ Hangzhou to Wuhan}+7\\text{ Hangzhou to Shanghai}.\\end{aligned}"
+        },
+        "tables": [
+          {
+            "caption": "Shipping cost inputs · RMB per set",
+            "headers": [
+              "Source",
+              "Beijing A",
+              "Wuhan B",
+              "Shanghai C",
+              "Supply"
+            ],
+            "rows": [
+              [
+                "Jinan",
+                8,
+                17,
+                15,
+                300
+              ],
+              [
+                "Zhengzhou",
+                12,
+                9,
+                16,
+                200
+              ],
+              [
+                "Hangzhou",
+                18,
+                14,
+                7,
+                200
+              ]
+            ]
+          },
+          {
+            "caption": "Optimal dispatched quantities",
+            "headers": [
+              "Source",
+              "Beijing",
+              "Wuhan",
+              "Shanghai"
+            ],
+            "rows": [
+              [
+                "Jinan",
+                "\\(3000/19\\)",
+                "\\(190/3\\)",
+                0
+              ],
+              [
+                "Zhengzhou",
+                0,
+                "\\(500/3\\)",
+                0
+              ],
+              [
+                "Hangzhou",
+                0,
+                20,
+                180
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "midterm-financing",
+        "title": "Current midterm: reconstruct the quarterly cash-flow model",
+        "body": "The released exam archive contains a transportation workbook and a cash-flow LP file. The cash-flow model matches the quarterly loan and deposit example in the 18 November board notes. It minimizes net interest while keeping beginning and ending cash balances feasible in every quarter.\nLong-term borrowing costs 4% across the year. Short-term borrowing costs 1.5% for its quarter; deposits earn 0.5%. Beginning payments are 10, 8, 5 and 6; ending receipts are 5, 6, 4 and 20, in the problem’s money units.\nThe full definition of variables, all eight cash-balance equations, a downloadable copy of the released LP and an independently checked numerical schedule appear in the quarterly-financing topic in Modeling patterns. The source file gives a model rather than a complete current-year question statement, so no additional borrowing limits or terminal reserve requirements are assumed.",
+        "sections": [],
+        "sources": [
+          "Board notes · 18 November 2026 (8 supplied photos)",
+          "Midterm Exam.zip · Q2_cashflow.lp (released solution model, synchronized 18 November 2026)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(L\\)",
+              "Long-term principal borrowed at the start of quarter 1",
+              "money units of the problem"
+            ],
+            [
+              "\\(S_i\\)",
+              "One-quarter loan taken at the start of quarter i",
+              "money units"
+            ],
+            [
+              "\\(D_i\\)",
+              "Deposit made at the start of quarter i",
+              "money units"
+            ],
+            [
+              "\\(C_i\\)",
+              "Uninvested cash held at the end of quarter i",
+              "money units"
+            ],
+            [
+              "\\(i\\)",
+              "Quarter number, from 1 to 4",
+              "time index"
+            ],
+            [
+              "\\(K\\)",
+              "Annual loan interest minus deposit interest",
+              "money units"
+            ]
+          ]
+        },
+        "equationWords": {},
+        "downloads": [
+          {
+            "title": "Download the released cash-flow LP model",
+            "href": "assets/examples/midterm-cashflow.lp"
+          }
+        ]
+      },
+      {
+        "id": "past-exam-cakes",
+        "title": "Older exam: pastry profit and sensitivity",
+        "body": "This three-page paper is explicitly dated 5 November 2025. Use it as older exam practice, not as the question paper for the midterm just completed. Its cover specifies 120 minutes, closed book and no calculator.\nLet \\(x\\) be Matcha Latte Cakes and \\(y\\) Mocha Coffee Cakes. Ignore integrality. Maximize \\(3x+y\\) with oven 1 \\(x+y\\le6\\), oven 2 \\(2x+y\\le8\\), a Matcha limit \\(x\\le3\\), and \\(x,y\\ge0\\). The feasible vertices are \\((0,0),(3,0),(3,2),(2,4),(0,6)\\). Their profits are 0, 9, 11, 10 and 6, so produce 3 Matcha and 2 Mocha cakes for profit $11. Oven 1 has one unused hour; oven 2 and the Matcha cap bind.",
+        "sections": [
+          {
+            "title": "One coefficient or one RHS at a time",
+            "body": "Holding the Mocha profit at $1, the same optimal corner remains optimal for Matcha profit \\(c_x\\ge2\\). Holding Matcha profit at $3 gives \\(0\\le c_y\\le1.5\\). At coefficient endpoints another plan can tie.\nWith oven 2 fixed at 8, oven 1 can range from 5 hours upward while this basis stays optimal; its shadow price is zero in the interior. With oven 1 fixed at 6, oven 2 can range from 6 to 9 hours; the optimum has \\(x=3\\), \\(y=h_2-6\\), and profit \\(h_2+3\\). Its interior shadow price is $1 per hour. Endpoints are basis-feasibility limits and can be degenerate."
+          },
+          {
+            "title": "The full oven-2 value curve and selling four hours",
+            "body": "Across all nonnegative oven-2 availability, the derived best profit is \\(V(h_2)=1.5h_2\\) for 0–6 hours; \\(V(h_2)=h_2+3\\) for 6–9; from 9 hours upward, \\(V(h_2)=12\\). The successive marginal values are $1.50, $1 and $0 per hour. At breakpoints use one-sided values, not a unique derivative.\nSelling four hours reduces oven 2 from 8 to 4. Profit falls from \\(V(8)=11\\) to \\(V(4)=6\\). Compensation must therefore be at least $5. Multiplying four hours by the current $1 shadow price would be wrong because the change crosses the 6-hour boundary."
+          }
+        ],
+        "sources": [
+          "正式.pdf · older practice exam dated 5 November 2025; solutions derived for this companion",
+          "正式.pdf · page 1",
+          "正式.pdf · page 2",
+          "正式.pdf · page 3"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x,y\\)",
+              "Matcha and Mocha cakes",
+              "cakes"
+            ],
+            [
+              "\\(c_x,c_y\\)",
+              "Profits per Matcha and Mocha cake",
+              "dollars per cake"
+            ],
+            [
+              "\\(h_1,h_2\\)",
+              "Available hours in ovens 1 and 2",
+              "hours"
+            ],
+            [
+              "\\(V(h_2)\\)",
+              "Best profit with oven 2 hours changed",
+              "dollars"
+            ]
+          ]
+        },
+        "equationWords": {},
+        "tables": [
+          {
+            "caption": "Oven-2 marginal value",
+            "headers": [
+              "Availability (hours), interior",
+              "Shadow price ($/hour)"
+            ],
+            "rows": [
+              [
+                "0–6",
+                "1.5"
+              ],
+              [
+                "6–9",
+                "1"
+              ],
+              [
+                "Above 9",
+                "0"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "past-exam-max-simplex",
+        "title": "Older exam: solve a maximum by tableau and algebra",
+        "body": "Maximize \\(4x_1+5x_2\\) with \\(x_1+2x_2\\le10\\), \\(x_1+x_2\\le6\\), \\(x_1\\le4\\) and nonnegative production. Add slacks \\(x_3,x_4,x_5\\) to those three rows.\nBring in \\(x_2\\) first. The positive ratio limits are 5 and 6, so \\(x_3\\) leaves. Algebra gives \\(x_2=5-0.5x_1-0.5x_3\\), \\(x_4=1-0.5x_1+0.5x_3\\), \\(x_5=4-x_1\\) and \\(Z=25+1.5x_1-2.5x_3\\).\nNow bring in \\(x_1\\). The limits are 10, 2 and 4, so \\(x_4\\) leaves. The final dictionary has \\(x_1=2+x_3-2x_4\\), \\(x_2=4-x_3+x_4\\), \\(x_5=2-x_3+2x_4\\) and \\(Z=28-x_3-3x_4\\). The optimal plan is 2 units of \\(x_1\\) and 4 of \\(x_2\\), objective 28. The upper bound on \\(x_1\\) has slack 2. The tableaux show the same row operations.",
+        "sections": [],
+        "sources": [
+          "正式.pdf · older practice exam dated 5 November 2025; solutions derived for this companion",
+          "正式.pdf · page 1",
+          "正式.pdf · page 2",
+          "正式.pdf · page 3"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2\\)",
+              "Original nonnegative decisions",
+              "units"
+            ],
+            [
+              "\\(x_3,x_4,x_5\\)",
+              "Unused capacities of rows 1, 2 and 3",
+              "row-specific resource units"
+            ],
+            [
+              "\\(Z\\)",
+              "Objective value",
+              "objective units"
+            ]
+          ]
+        },
+        "equationWords": {},
+        "tables": [
+          {
+            "caption": "Initial tableau",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_3\\)",
+                "10",
+                "1",
+                "2",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "\\(x_4\\)",
+                "6",
+                "1",
+                "1",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "\\(x_5\\)",
+                "4",
+                "1",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 0",
+                "—",
+                "4",
+                "5",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 1: x2 enters; x3 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_2\\)",
+                "5",
+                "1/2",
+                "1",
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "\\(x_4\\)",
+                "1",
+                "1/2",
+                "0",
+                "-1/2",
+                "1",
+                "0"
+              ],
+              [
+                "\\(x_5\\)",
+                "4",
+                "1",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 25",
+                "—",
+                "3/2",
+                "0",
+                "-5/2",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          {
+            "caption": "Pivot 2: x1 enters; x4 leaves",
+            "headers": [
+              "Basic variable",
+              "RHS",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)",
+              "\\(x_5\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_2\\)",
+                "4",
+                "0",
+                "1",
+                "1",
+                "-1",
+                "0"
+              ],
+              [
+                "\\(x_1\\)",
+                "2",
+                "1",
+                "0",
+                "-1",
+                "2",
+                "0"
+              ],
+              [
+                "\\(x_5\\)",
+                "2",
+                "0",
+                "0",
+                "1",
+                "-2",
+                "1"
+              ],
+              [
+                "Reduced cost; objective 28",
+                "—",
+                "0",
+                "0",
+                "-1",
+                "-3",
+                "0"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "past-exam-min-simplex",
+        "title": "Older exam: equality, lower bounds and a minimum",
+        "body": "Minimize \\(2x_1+4x_2\\) with \\(x_1+x_2=10\\), \\(x_1\\ge3\\), \\(x_2\\ge1\\), \\(-x_1+2x_2\\le6\\) and nonnegative variables. Equality standard form keeps the first row, writes \\(x_1-s_1=3\\), \\(x_2-s_2=1\\) and \\(-x_1+2x_2+s_3=6\\), with \\(s_1,s_2,s_3\\ge0\\). To use the maximization convention, maximize \\(-2x_1-4x_2\\).\nA derived tableau construction can absorb the lower bounds before selecting a feasible basis. Put \\(u=x_1-3\\ge0\\) and \\(v=x_2-1\\ge0\\). Then \\(u+v=6\\) and \\(-u+2v+s=7\\). Choose \\(u,s\\) basic with \\(v=0\\). The dictionary is \\(u=6-v\\), \\(s=13-3v\\), and cost \\(W=22+2v\\).\nBecause \\(v\\ge0\\), no feasible increase reduces cost. Thus \\(u=6,v=0,s=13\\), giving \\(x_1=9,x_2=1\\) and minimum cost 22. This explicitly constructed basis avoids pretending that an equality automatically gives a slack starting solution. The original surplus values are 6 and 0. The proof is a companion derivation, not an official key.",
+        "sections": [],
+        "sources": [
+          "正式.pdf · older practice exam dated 5 November 2025; solutions derived for this companion",
+          "正式.pdf · page 1",
+          "正式.pdf · page 2",
+          "正式.pdf · page 3"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2\\)",
+              "Original nonnegative decisions",
+              "units"
+            ],
+            [
+              "\\(s_1,s_2,s_3\\)",
+              "Surplus above the two lower bounds; slack in final row",
+              "row-specific units"
+            ],
+            [
+              "\\(u,v\\)",
+              "Decisions after subtracting lower bounds 3 and 1",
+              "units"
+            ],
+            [
+              "\\(W\\)",
+              "Original cost being minimized",
+              "cost units"
+            ]
+          ]
+        },
+        "equationWords": {},
+        "tables": [
+          {
+            "caption": "Feasible canonical tableau after shifting lower bounds",
+            "headers": [
+              "Basic",
+              "RHS",
+              "\\(u\\)",
+              "\\(v\\)",
+              "\\(s\\)"
+            ],
+            "rows": [
+              [
+                "\\(u\\)",
+                6,
+                1,
+                1,
+                0
+              ],
+              [
+                "\\(s\\)",
+                13,
+                0,
+                3,
+                1
+              ],
+              [
+                "Maximize negative cost, current value −22",
+                "—",
+                0,
+                -2,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "past-exam-formulation",
+        "title": "Older exam: nutrition and an investment ratio",
+        "body": "The final question asks for variables, objective and constraints only.\nFor the meal, let \\(r,e,m\\) count 100-gram portions of rice, eggs and milk. Costs are 0.8, 1.5 and 2.0 dollars per portion. Minimize \\(0.8r+1.5e+2m\\). Require calories \\(130r+155e+61m\\ge300\\), protein \\(2.7r+13e+3.3m\\ge20\\), fat \\(0.3r+11e+3.3m\\le15\\), calcium \\(3r+56e+120m\\ge150\\) and \\(r,e,m\\ge0\\). The calcium row uses milligrams; protein and fat use grams. Do not treat a 100-gram portion as one gram.\nFor the portfolio let \\(R,T,E,C\\) be dollars allocated to real estate, tech startups, renewable energy and commodities. Invest all $80,000. Maximize annual return \\(0.12R+0.20T+0.09E+0.15C\\). The constraints are \\(R+T+E+C=80000\\), \\(R\\le0.25(80000)\\), \\(T\\le R+E+C\\), \\(E+T\\ge0.35(80000)\\), \\(E+C\\ge1.5(R+T)\\) and nonnegative investments.\nThe last condition compares two groups. Multiplying by the denominator gives a linear inequality and avoids dividing by a decision quantity that could be zero. The stated ratio “at least 1.5” is modeled by a non-strict inequality.",
+        "sections": [],
+        "sources": [
+          "正式.pdf · older practice exam dated 5 November 2025; solutions derived for this companion",
+          "正式.pdf · page 1",
+          "正式.pdf · page 2",
+          "正式.pdf · page 3"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(r,e,m\\)",
+              "Rice, eggs and milk amounts",
+              "100-gram portions"
+            ],
+            [
+              "\\(R,T,E,C\\)",
+              "Real estate, tech, renewable and commodity allocations",
+              "dollars"
+            ]
+          ]
+        },
+        "equationWords": {},
+        "tables": [
+          {
+            "caption": "Nutrition inputs per 100 grams",
+            "headers": [
+              "Ingredient",
+              "Calories (kcal)",
+              "Protein (g)",
+              "Fat (g)",
+              "Calcium (mg)",
+              "Cost ($)"
+            ],
+            "rows": [
+              [
+                "Rice",
+                130,
+                2.7,
+                0.3,
+                3,
+                0.8
+              ],
+              [
+                "Eggs",
+                155,
+                13,
+                11,
+                56,
+                1.5
+              ],
+              [
+                "Milk",
+                61,
+                3.3,
+                3.3,
+                120,
+                2
+              ]
+            ]
+          }
+        ]
       }
     ]
   }

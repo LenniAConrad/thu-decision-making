@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,'content',name),'utf8'));
 const practice=read('practice.json'),lectures=read('lectures.json');
-const labels={'foundations':'Foundations','linear-programming':'Linear programming','sensitivity':'Sensitivity','computer-solution':'Solvers and COPT','modeling-examples':'Modeling patterns'};
+const labels={'foundations':'Foundations','linear-programming':'Linear programming','sensitivity':'Sensitivity','simplex':'Simplex and bases','computer-solution':'Solvers and COPT','modeling-examples':'Modeling patterns','exam-review':'Exam review'};
 const groups=lectures.filter(l=>l.id!=='assignments').map(l=>({id:l.id,title:l.title,subtitle:l.subtitle,label:labels[l.id],topics:l.topics.map(t=>({id:t.id,title:t.title})),exercises:practice.exercises.filter(e=>e.lectureIds.includes(l.id)).map(e=>({id:e.id,title:e.title,assignment:e.assignment,kind:e.kind,topicIds:e.topicIds}))}));
 const index={updated:practice.updated,totalCount:practice.exercises.length,groups};
 const outputs={

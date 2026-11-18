@@ -3,6 +3,7 @@ const {page,event}=require('./test-reader.cjs');
 const lectures=require('./content/lectures.json');
 const materials=require('./content/materials.json');
 const topics=new Set(lectures.flatMap(l=>l.topics.map(t=>`${l.id}/${t.id}`)));
+const exercises=require('./content/practice.json').exercises;
 
 (async()=>{
  assert.equal(new Set(materials.items.map(m=>m.id)).size,materials.items.length);
@@ -12,7 +13,7 @@ const topics=new Set(lectures.flatMap(l=>l.topics.map(t=>`${l.id}/${t.id}`)));
   for(const link of material.links){
    const [file,hash]=link.href.split('#');
    assert.ok(fs.existsSync(file),link.href+' exists');
-   if(hash){const [section,topic]=hash.split('/');assert.ok(lectures.some(l=>l.id===section),link.href);if(topic)assert.ok(topics.has(hash),link.href);}
+   if(hash){const [section,topic]=hash.split('/');assert.ok(lectures.some(l=>l.id===section),link.href);if(topic)assert.ok(file==='practice.html'?exercises.some(e=>e.id===topic&&e.lectureIds.includes(section)):topics.has(hash),link.href);}
   }
  }
  let p=await page('materials.html');

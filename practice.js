@@ -9,7 +9,7 @@
  const kind=e=>e.kind==='homework'?'Homework question':e.kind==='lecture'?'Practice from a lecture example':'Additional practice';
  const route=(group,id)=>'#'+group+(id?'/'+id:'');
  const relevant=(group)=>group==='all'?exercises:exercises.filter(e=>e.lectureIds.includes(group));
- function tables(items=[]){return items.map(t=>`<div class="lecture-table-wrap" role="region" tabindex="0" aria-label="${esc(t.caption)}"><table><caption>${esc(t.caption)}</caption><thead><tr>${t.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${MathView.inline(String(cell))}</td>`:`<th scope="row">${MathView.inline(String(cell))}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');}
+ function tables(items=[]){return items.map(t=>`<div class="lecture-table-wrap" role="region" tabindex="0" aria-label="${esc(t.caption)}"><table><caption>${esc(t.caption)}</caption><thead><tr>${t.headers.map(h=>`<th scope="col">${MathView.inline(String(h))}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${MathView.inline(String(cell))}</td>`:`<th scope="row">${MathView.inline(String(cell))}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');}
  function code(items=[]){return items.map(c=>`<figure class="code-example"><figcaption>${esc(c.title)}</figcaption><pre tabindex="0"><code>${esc(c.body)}</code></pre></figure>`).join('');}
  function solutionVisual(solution){
   if(!solution.visual)return '';

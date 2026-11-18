@@ -1,4 +1,4 @@
-/* Slide-aligned reader. All state belongs to the current tab, not a completion record. */
+/* Course reader with readings and board notes. State stays in the current tab. */
 (()=>{
  const root=document.getElementById('lecture-root'),esc=MathView.escape;
  const all=CourseLectures.flatMap(lecture=>lecture.topics.map(topic=>({lecture,topic})));
@@ -19,7 +19,7 @@
   return searchText.get(topic.id);
  }
  function materialExtras(topic){
-  return (topic.tables||[]).map(table=>`<div class="lecture-table-wrap" tabindex="0" role="region" aria-label="${esc(table.caption)}"><table><caption>${esc(table.caption)}</caption><thead><tr>${table.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${MathView.inline(String(cell))}</td>`:`<th scope="row">${MathView.inline(String(cell))}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')
+  return (topic.tables||[]).map(table=>`<div class="lecture-table-wrap" tabindex="0" role="region" aria-label="${esc(table.caption)}"><table><caption>${esc(table.caption)}</caption><thead><tr>${table.headers.map(h=>`<th scope="col">${MathView.inline(String(h))}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${MathView.inline(String(cell))}</td>`:`<th scope="row">${MathView.inline(String(cell))}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')
    +(topic.code||[]).map(code=>`<figure class="code-example"><figcaption>${esc(code.title)}</figcaption><pre tabindex="0"><code>${esc(code.body)}</code></pre></figure>`).join('')
    +(topic.downloads?.length?`<ul class="material-downloads">${topic.downloads.map(file=>`<li><a href="${esc(file.href)}" download>${esc(file.title)}</a></li>`).join('')}</ul>`:'');
  }

@@ -69,6 +69,23 @@ const LectureVisuals=(()=>{
   return svg(b,label)+`<p>Open circles mark regime boundaries: use left and right slopes at a jump. The final zero-value interval continues beyond the plot.</p>`;
  }
  const content={
+  'simplex-algebra':()=>{
+   const X=x=>70+x/45*530,Y=y=>300-y/45*245;
+   const route=(points,color,dash='')=>`<polyline points="${points.map(([x,y])=>`${X(x)},${Y(y)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="4" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+   const base=plot({label:'Pottery feasible region with simplex routes O to A to B and O to C to B.',xmax:45,ymax:45,xlabel:'Bowls per day · x₁',ylabel:'Mugs per day · x₂',polygon:[[0,0],[0,20],[24,8],[30,0]],curves:[{name:'Labor boundary',fn:x=>(40-x)/2},{name:'Clay boundary',fn:x=>(120-4*x)/3}],points:[{x:0,y:0,label:'O',dy:-12},{x:0,y:20,label:'A (0, 20)'},{x:24,y:8,label:'B (24, 8)',dy:-18},{x:30,y:0,label:'C (30, 0)',dx:-7,dy:-18,anchor:'end'}]});
+   return figure('Two improving paths to the same pottery optimum',base.replace('</svg>',route([[0,0],[0,20],[24,8]],'#68419a')+route([[0,0],[30,0],[24,8]],'#b45f29','8 5')+'</svg>'),'Purple: make mugs first, O → A → B. Orange dashed: make bowls first, O → C → B. Every stop remains feasible.');
+  },
+  'quarterly-financing':()=>{
+   const id='quarterly-financing-arrow';let b=arrows(id);
+   [10,8,5,6].forEach((bill,i)=>{
+    const x=12+158*i;
+    b+=box(x,30,140,160,['Quarter '+(i+1),'Start bill: '+bill,'End receipt: '+[5,6,4,20][i]]);
+    if(i<3)b+=arrow(id,x+140,110,x+158,110)+text(x+149,215,'C'+(i+1),'middle');
+   });
+   b+=text(320,250,'Only ending cash carries into the next quarter','middle')+text(320,285,'Deposits: 1.005 × principal returned at quarter-end','middle')+text(320,315,'Short loans: 1.015 × principal repaid at quarter-end','middle')+text(320,355,'Long loan: 0.01 × L each quarter; principal also due at end Q4','middle');
+   return figure('Separate each quarter’s beginning and ending',svg(b,'Four quarters with beginning payments 10, 8, 5, 6 and ending receipts 5, 6, 4, 20. Ending cash carries to the next beginning. Deposits and short loans mature at the end of their quarter.',390),'Amounts use the problem’s money units. An end-of-quarter receipt cannot pay a beginning-of-quarter bill.');
+  },
+  'past-exam-cakes':()=>figure('Oven-2 shadow price changes at two boundaries',shadowSteps('Pastry oven-2 marginal profit per hour: 1.5 until 6 hours, 1 until 9 hours, then zero.','Oven-2 availability · hours',16,1.6,[[0,6,1.5],[6,9,1],[9,16,0]]),'Selling hours from 8 down to 4 crosses the 6-hour boundary. Compensation is the total profit loss, $5.'),
   'a6-concrete':()=>figure('Concrete plant: current quota of 5',plot({label:'Concrete plant feasible polygon at quota 5. Optimum A=11, B=5, contribution 285.',xmax:18,ymax:10,xlabel:'Basic blocks A',ylabel:'Decorative blocks B',polygon:[[0,0],[15,0],[15,2],[13,4],[11,5],[0,5]],curves:[{name:'Shared molding',fn:x=>17-x},{name:'Heat treatment',fn:x=>(21-x)/2},{name:'Surface finishing',fn:x=>(27-x)/3},{name:'Quality inspection',fn:x=>(35-x)/4},{name:'Distributor quota',fn:()=>5,dash:'7 5'}],points:[{x:11,y:5,label:'(11, 5)',dy:-20}]}),'The dedicated A-mold bound x ≤ 15 is the polygon’s right edge.')
    +figure('Concrete quota: full shadow-price graph',shadowSteps('Quota marginal values 35, 25, 15, 5 and 0, changing at quotas 2, 4, 6 and 8.','Distributor quota b₆',12,40,[[0,2,35],[2,4,25],[4,6,15],[6,8,5],[8,12,0]]),'Derived from the five binding-resource regimes; the adjacent table provides exact intervals and values.'),
   'a6-agency':()=>figure('Agency: current approval limit of 11',plot({label:'Agency feasible polygon at 11 approvals. Optimum standard=9.5, premium=1.5, contribution 86.',xmax:16,ymax:6,xlabel:'Standard campaigns A',ylabel:'Premium campaigns B',polygon:[[0,0],[11,0],[9.5,1.5],[8,2],[0,4]],curves:[{name:'Preparatory design',fn:x=>(16-x)/4},{name:'Content editing',fn:x=>(14-x)/3},{name:'Final publishing',fn:x=>(13-x)/2},{name:'Approvals',fn:x=>11-x,dash:'7 5'}],points:[{x:9.5,y:1.5,label:'(9.5, 1.5)',dx:10,dy:-25}]}))

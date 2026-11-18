@@ -1712,7 +1712,527 @@
           ]
         }
       ]
+    },
+    {
+      "file": "Decision_Making--2c78b355b9.pdf",
+      "sha256": "2c78b355b9491cc915fdd28b246faca3476e90f9696986aad92eb3a588692aef",
+      "pageCount": 6,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [],
+          "context": "Administrative instructions and submission requirements."
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "a4-transport"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "a4-transport",
+            "a4-byproduct"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "a4-farm"
+          ]
+        },
+        {
+          "page": 5,
+          "topicIds": [
+            "a4-investment",
+            "a4-inventory"
+          ]
+        },
+        {
+          "page": 6,
+          "topicIds": [
+            "a4-inventory"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Assignment5_Answer.pdf",
+      "sha256": "5ce8a7b0c5ee3efe491ecc6d8297c146c4261679e97424b667a249314e9529e9",
+      "pageCount": 3,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "a5-dea"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "a5-allen",
+            "a5-biofuel"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "a5-transshipment"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Decision_Making.pdf",
+      "sha256": "ac3cc35c96338b636a23ebf5dc881c27a6cb8b0686ce5769118e0d6a7f0009c6",
+      "pageCount": 11,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [],
+          "context": "Administrative instructions and submission requirements."
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "rhs-algebra",
+            "rhs-worked-examples"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "rhs-worked-examples"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "rhs-worked-examples"
+          ]
+        },
+        {
+          "page": 5,
+          "topicIds": [
+            "a6-concrete"
+          ]
+        },
+        {
+          "page": 6,
+          "topicIds": [
+            "a6-concrete"
+          ]
+        },
+        {
+          "page": 7,
+          "topicIds": [
+            "a6-concrete"
+          ]
+        },
+        {
+          "page": 8,
+          "topicIds": [
+            "a6-agency"
+          ]
+        },
+        {
+          "page": 9,
+          "topicIds": [
+            "a6-agency"
+          ]
+        },
+        {
+          "page": 10,
+          "topicIds": [
+            "a6-agency"
+          ]
+        },
+        {
+          "page": 11,
+          "topicIds": [
+            "a6-agency"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Assignment7.pdf",
+      "sha256": "a8345e56b0dfb52a67450da4a3654e8abb8b3860900ffdfa54520cdc4fb07c01",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "a7-three-products",
+            "a7-workshops"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "正式.pdf",
+      "sha256": "fc6f72797df7aa9b22808e64a53f5b8b993570f57bec01e8fd314c24fe399bb7",
+      "pageCount": 3,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "past-exam-cakes"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "past-exam-max-simplex",
+            "past-exam-min-simplex",
+            "past-exam-formulation"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "past-exam-formulation"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "board-pre-midterm-01.png",
+      "sha256": "61ba442498b28dee861a98711e502cf40510b2a2d34e89bf89faa93a51d3e3b0",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "standard-form",
+            "simplex-algebra",
+            "simplex-tableau"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-02.png",
+      "sha256": "79c5d1db8cc9139e9ef9678a7a7ffd055538431137b2de780fbafad2cdefea64",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-03.png",
+      "sha256": "6607728395055cad99e81f64860aaa989a3eaec02ae5d7decd9dd590e2e2e1f9",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-04.png",
+      "sha256": "6d1e5d3cfab8725808a499f1a503ff12d2a243521890ead408e73890f6a72b89",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "standard-form",
+            "lp-matrices",
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-05.png",
+      "sha256": "1831716a47d67159c19efe5b5b524deaadecda975a60fef724f9265a71eede0f",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "simplex-algebra",
+            "simplex-tableau"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-06.png",
+      "sha256": "095362a22ba8d9751284a701c456b8c851d95d4bc129a10d6ebbeda34201e9fe",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-07.png",
+      "sha256": "3e0a60e17989d60b9eb2ce535c41b6c03c939fb930a424d550c78665fc55ce0e",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-08.png",
+      "sha256": "85623b300a0e788538e5fb75cc811bd6ef7eb84238236f0b2e0b2681fdeb671c",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "standard-form",
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-09.png",
+      "sha256": "06cecebb498fabc746c90606f9f4a5ac7e04d2165c6f77a1b1626568f4db5c5e",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-10.png",
+      "sha256": "e1ef6bae7402e1c79adca6593ab83197a569bd9e212074018fa98eb317b1d352",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "standard-form",
+            "lp-matrices"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-11.png",
+      "sha256": "d3bdadecf0ead7e9fc5af33dc28d51656e285e5cf38deeb79d586c62875e4060",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "standard-form",
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-pre-midterm-12.png",
+      "sha256": "45fda1ec93e96fc84682ca86f3836a3eb7659fbb84c757c9b5d79e90a863e63f",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "standard-form",
+            "lp-matrices",
+            "simplex-algebra"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-01.png",
+      "sha256": "c38343189a4d80d2215f802298b40ed9a964f43546f24023af7b65b0d5fedaf8",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "quarterly-financing"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-02.png",
+      "sha256": "56a50db8da80b73f317de41ce76fff556f051b5a1d0a9bd0d0ea201b227a3879",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "quarterly-financing"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-03.png",
+      "sha256": "fcec4323ac8f9e43b051bebcced35b49b50ac89501ac012c4a8fee1cdfd8487c",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "quarterly-financing"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-04.png",
+      "sha256": "6d21ed18b9f6050cb788d1f3f35e5a346bececca83a54c07c0d71fa63eaaab01",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "lp-matrices",
+            "rank-and-basis"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-05.png",
+      "sha256": "fa046865fc84e759b5763cd588de4aedc09312e0ec0e4b4726b2fa81ee3fc784",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "lp-matrices",
+            "rank-and-basis"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-06.png",
+      "sha256": "3ed791919fee5886bbbdf16c85ebe823e23575318c503f309c30d83c289ee558",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "rank-and-basis",
+            "basic-solutions"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-07.png",
+      "sha256": "6e3610ecfd5079407f1bee2c225ab6e0a5206bf8f80d385894d55cd2d843c418",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "basic-solutions"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-11-18-08.png",
+      "sha256": "4887ddc945f05a450256b7e1463be8708c73a92516f3c2547fd62a4728cedd70",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "basic-solutions"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
     }
   ],
-  "updated": "2026-11-01"
+  "updated": "2026-11-18",
+  "supplementalFiles": [
+    {
+      "file": "Midterm Exam.zip",
+      "sha256": "8c5d072897bb52ef0f37a9d02455b1e4f1e7067fd69a8990f3df5635a5ff590b",
+      "members": [
+        {
+          "file": "Q1_transportation.xlsx",
+          "sha256": "507276ca94d33b74437f82df426753a9a8821ce62e6f21915aca9eb20f4b00c8",
+          "topicIds": [
+            "midterm-transport"
+          ]
+        },
+        {
+          "file": "Q2_cashflow.lp",
+          "sha256": "02a149c1a5144ab5951b00bcf7052240ef22f638bc4c11c03af0f0e3006e9bbe",
+          "topicIds": [
+            "quarterly-financing",
+            "midterm-financing"
+          ]
+        }
+      ]
+    }
+  ]
 }

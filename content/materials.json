@@ -1,5 +1,5 @@
 {
-  "updated": "1 November 2026",
+  "updated": "18 November 2026",
   "items": [
     {
       "id": "chapter-1",
@@ -163,12 +163,13 @@
     {
       "id": "homework-4",
       "title": "Homework 4",
-      "label": "Problem set",
+      "label": "Problem set + official formulation key",
       "group": "Assignments and answer keys",
       "files": [
-        "Homework 4.pdf"
+        "Homework 4.pdf",
+        "Decision_Making--2c78b355b9.pdf"
       ],
-      "description": "Practice formulating modeling patterns and solving linear programs.",
+      "description": "Practice formulating modeling patterns and solving linear programs. Official formulations are now available; numerical solutions remain companion calculations.",
       "links": [
         {
           "title": "engine transport with prohibited routes",
@@ -195,12 +196,13 @@
     {
       "id": "homework-5",
       "title": "Homework 5",
-      "label": "Problem set",
+      "label": "Problem set + official key",
       "group": "Assignments and answer keys",
       "files": [
-        "Assignment5.pdf"
+        "Assignment5.pdf",
+        "Assignment5_Answer.pdf"
       ],
-      "description": "Enterprise DEA, Allen’s investment, biofuel blending and transshipment; includes runnable COPT code.",
+      "description": "Enterprise DEA, Allen’s investment, biofuel blending and transshipment; includes runnable COPT code. The official key confirms the CCR convention, efficiency ties and model formulations; its separate code attachment was not found.",
       "links": [
         {
           "title": "rank six companies with DEA",
@@ -223,12 +225,13 @@
     {
       "id": "homework-6",
       "title": "Homework 6: algebraic sensitivity and capacity planning",
-      "label": "New lesson + problem set",
+      "label": "Problem set + official worked key",
       "group": "Assignments and answer keys",
       "files": [
-        "Assignment 6.pdf"
+        "Assignment 6.pdf",
+        "Decision_Making.pdf"
       ],
-      "description": "Slack/surplus and solution mix; pottery and fertilizer RHS examples; full shadow-price graphs for concrete production and advertising approvals. Due 3 November; PDF + Excel files in one ZIP.",
+      "description": "Algebraic RHS sensitivity, concrete capacity and advertising approvals. The new official 11-page key confirms all five regimes for each capacity model. The 3 November deadline has passed.",
       "links": [
         {
           "title": "Learn the algebraic RHS method",
@@ -247,6 +250,108 @@
           "href": "lectures.html#assignments/a6-agency"
         }
       ]
+    },
+    {
+      "id": "board-pre-midterm",
+      "title": "Early November board notes: standard form and simplex",
+      "label": "Board notes · before midterm",
+      "group": "Board notes and exam review",
+      "files": [
+        "Board notes · pre-midterm class, early November 2026 (12 supplied photos; exact class date not recorded)"
+      ],
+      "description": "The pottery model in equality standard form, both algebraic paths and all tableau pivots, recreated from 12 supplied photos.",
+      "links": [
+        {
+          "title": "Read standard form and simplex",
+          "href": "lectures.html#simplex/standard-form"
+        }
+      ]
+    },
+    {
+      "id": "board-today",
+      "title": "18 November board notes: quarterly cash flow and bases",
+      "label": "Today’s board notes",
+      "group": "Board notes and exam review",
+      "files": [
+        "Board notes · 18 November 2026 (8 supplied photos)"
+      ],
+      "description": "Loan and deposit timing, net interest, matrix notation, Gaussian elimination, full-rank bases and basic/nonbasic variables. Recreated from 8 supplied photos.",
+      "links": [
+        {
+          "title": "Quarterly financing",
+          "href": "lectures.html#modeling-examples/quarterly-financing"
+        },
+        {
+          "title": "Matrix notation and bases",
+          "href": "lectures.html#simplex/lp-matrices"
+        }
+      ]
+    },
+    {
+      "id": "homework-7",
+      "title": "Homework 7: algebraic and tableau simplex",
+      "label": "Problem set · final-exam material",
+      "group": "Assignments and answer keys",
+      "files": [
+        "Assignment7.pdf"
+      ],
+      "description": "Three-product pottery and the three-workshop model. Standard form, algebraic dictionaries and complete tableaux. Due 17 November; excluded from the midterm and included in the final according to the handout. Solutions here are independently derived.",
+      "links": [
+        {
+          "title": "Three-product pottery",
+          "href": "lectures.html#assignments/a7-three-products"
+        },
+        {
+          "title": "Workshop pivots",
+          "href": "lectures.html#assignments/a7-workshops"
+        },
+        {
+          "title": "Try Homework 7 with hints",
+          "href": "practice.html#simplex/hw7-three-products"
+        }
+      ]
+    },
+    {
+      "id": "midterm-current",
+      "title": "Completed midterm: released solution models",
+      "label": "Released exam solutions",
+      "group": "Board notes and exam review",
+      "files": [
+        "Midterm Exam.zip · Q1_transportation.xlsx",
+        "Midterm Exam.zip · Q2_cashflow.lp"
+      ],
+      "description": "Transportation with delivery losses and retained stock, plus quarterly financing. Readable models are reconstructed from released files; no separate current-year question paper was found in the synced inventory.",
+      "links": [
+        {
+          "title": "Transportation solution and sensitivity",
+          "href": "lectures.html#exam-review/midterm-transport"
+        },
+        {
+          "title": "Cash-flow solution",
+          "href": "lectures.html#modeling-examples/quarterly-financing"
+        }
+      ]
+    },
+    {
+      "id": "midterm-2025",
+      "title": "Older practice exam · 5 November 2025",
+      "label": "Older paper · independently derived answers",
+      "group": "Board notes and exam review",
+      "files": [
+        "正式.pdf"
+      ],
+      "description": "Pastry sensitivity, maximum and minimum simplex, nutrition and portfolio formulation. Explicitly dated 2025; kept distinct from the recently completed midterm.",
+      "links": [
+        {
+          "title": "Read the older exam with solutions",
+          "href": "lectures.html#exam-review/past-exam-cakes"
+        },
+        {
+          "title": "Practice exam questions with hints",
+          "href": "practice.html#exam-review"
+        }
+      ]
     }
-  ]
+  ],
+  "status": "The midterm is complete. New board notes cover simplex and bases; Homework 7 is final-exam material."
 }

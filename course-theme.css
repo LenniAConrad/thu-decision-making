@@ -158,3 +158,8 @@ body{font-size:1rem}button:hover{background:#f3eef9;border-color:#b9a4d1}.primar
 .equation-pair{display:flex;flex-wrap:nowrap;align-items:center;gap:1.2rem;max-width:100%;overflow-x:auto;margin:1.2rem 0;padding:.25rem 0}.equation-pair:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.equation-pair>.lecture-equation{flex:0 0 auto;max-width:none;margin:0;overflow:visible}.word-equation{display:flex;flex:0 0 auto;gap:.8rem;align-items:center;padding:.8rem 1rem;background:#f6f3fa;border-left:3px solid #9171b4;border-radius:.3rem}.word-equation-arrow{font-size:1.7rem;color:#68419a;flex-shrink:0}.word-equation-content{flex:0 0 auto}.word-equation .lecture-equation{max-width:none;margin:0;overflow:visible}.word-equation .katex{font-size:1em}.word-equation .katex-display{margin:.4em 0}@media print{.equation-pair{break-inside:avoid;overflow:visible}.word-equation{background:none;border-left:1px solid #777}}
 
 .point-readings{margin:.7rem 0 1.2rem;padding:.7rem 1rem;background:#f6f3fa;border-left:3px solid #9171b4;border-radius:.3rem}.point-readings-label{font-size:.78rem;font-weight:650;color:#68419a}.point-readings ul{list-style:none;padding:0;margin:.4rem 0 0}.point-readings li{display:flex;gap:.65rem;align-items:baseline;margin:.35rem 0;flex-wrap:wrap}.point-coordinate{font-variant-numeric:tabular-nums}.point-arrow{color:#68419a;font-size:1.15rem}
+/* Latest board notes and exam review entry points. */
+.course-update{margin:0 0 3rem;padding:1.5rem 1.75rem;border:1px solid #e4dced;border-radius:16px;background:#faf7fd}
+.course-update h2{margin:.25rem 0 .65rem;font-size:1.65rem;color:#30243e}
+.course-update p{max-width:75ch;line-height:1.65}
+@media print{.course-update{background:none;border-color:#bbb}}
