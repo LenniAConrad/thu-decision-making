@@ -1,5 +1,5 @@
 {
-  "updated": "18 November 2026",
+  "updated": "1 December 2026",
   "exercises": [
     {
       "id": "hw1-benchmark-fill-advance",
@@ -4600,6 +4600,355 @@
       "equationWords": {
         "x_B=B^{-1}b,\\qquad x_N=0.": "\\text{basic values}=\\text{inverse basis}\\times\\text{RHS},\\qquad\\text{nonbasic values}=0."
       }
+    },
+    {
+      "id": "board-bases-small-lp",
+      "title": "Find every basis of a small model and pick the best one",
+      "lectureIds": [
+        "simplex"
+      ],
+      "topicIds": [
+        "bases-as-points",
+        "optimality-theorem"
+      ],
+      "kind": "lecture",
+      "assignment": "Companion practice",
+      "sources": [
+        "Board notes · latest simplex class, “Correctness of the simplex method” (10 supplied photos, received 1 December 2026; class date not confirmed)",
+        "Practice question written for this site; not from the board or a homework set"
+      ],
+      "prompt": "A workshop makes \\(x_1\\) tables and \\(x_2\\) chairs per day. Profit is \\(3x_1+2x_2\\) hundred yuan. Wood allows \\(x_1+x_2\\le4\\) units and labor allows \\(x_1+3x_2\\le6\\) hours. Both amounts must be zero or more. (This small model is made up for practice.)",
+      "tables": [],
+      "tasks": [
+        "Add unused wood \\(x_3\\) and unused labor \\(x_4\\). Write \\(A\\), \\(b\\) and \\(c\\).",
+        "List all six pairs of columns. For each pair, compute the basic solution and say whether it is feasible.",
+        "Find the feasible basis whose reduced costs are all \\(\\le0\\). Give the plan and the profit.",
+        "Sketch the model in the \\((x_1,x_2)\\) plane and mark which basic solutions are corners."
+      ],
+      "hints": [
+        {
+          "title": "Set two variables to zero",
+          "body": "Each basis leaves out two variables. Set those two to zero and solve \\(x_1+x_2+x_3=4\\) and \\(x_1+3x_2+x_4=6\\) for the other two."
+        },
+        {
+          "title": "Feasible means no negative value",
+          "body": "A basic solution is feasible only if all four values are zero or more. Two of the six pairs give a negative slack."
+        },
+        {
+          "title": "Test a candidate with reduced costs",
+          "body": "For a feasible basis, compute \\(c_B^TB^{-1}\\), then \\(\\bar c_j=c_j-c_B^TB^{-1}A_j\\) for the two nonbasic columns. Start with the feasible basis that has the highest profit."
+        }
+      ],
+      "solution": {
+        "label": "Worked solution written for this site",
+        "body": "Standard form: \\(x_1+x_2+x_3=4\\), \\(x_1+3x_2+x_4=6\\), all \\(x_j\\ge0\\). So \\(A=\\begin{pmatrix}1&1&1&0\\\\1&3&0&1\\end{pmatrix}\\), \\(b=(4,6)^T\\), \\(c=(3,2,0,0)^T\\).\nThe table lists all six basic solutions. Four are feasible: the four corners of the region. The pairs \\((x_1,x_3)\\) and \\((x_2,x_4)\\) give a negative slack. Their profits, 18 and 8, are not reachable.\nTest the best feasible candidate, \\(B=[A_1\\ A_4]=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}\\). Then \\(B^{-1}=\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}\\), \\(x_B=B^{-1}b=(4,2)^T\\) and \\(c_B^TB^{-1}=(3,0)B^{-1}=(3,0)\\). The reduced costs are \\(\\bar c_2=2-(3\\cdot1+0\\cdot3)=-1\\) and \\(\\bar c_3=0-3=-3\\). Both are negative and the plan is feasible, so it is optimal: 4 tables, no chairs, 2 labor hours unused, profit 12 (hundred yuan).\nFor comparison, at \\((3,1,0,0)\\) the reduced cost of unused labor is \\(+1/2\\): letting labor go unused (making fewer chairs) still raises profit, which moves to the optimal corner.",
+        "sections": [],
+        "tables": [
+          {
+            "caption": "All six basic solutions",
+            "headers": [
+              "Basic variables",
+              "Plan \\((x_1,x_2,x_3,x_4)\\)",
+              "Feasible?",
+              "Profit"
+            ],
+            "rows": [
+              [
+                "\\(x_1,x_2\\)",
+                "(3, 1, 0, 0)",
+                "Yes",
+                "11"
+              ],
+              [
+                "\\(x_1,x_3\\)",
+                "(6, 0, −2, 0)",
+                "No",
+                "18 (not reachable)"
+              ],
+              [
+                "\\(x_1,x_4\\)",
+                "(4, 0, 0, 2)",
+                "Yes",
+                "12 (best)"
+              ],
+              [
+                "\\(x_2,x_3\\)",
+                "(0, 2, 2, 0)",
+                "Yes",
+                "4"
+              ],
+              [
+                "\\(x_2,x_4\\)",
+                "(0, 4, 0, −6)",
+                "No",
+                "8 (not reachable)"
+              ],
+              [
+                "\\(x_3,x_4\\)",
+                "(0, 0, 4, 6)",
+                "Yes",
+                "0"
+              ]
+            ]
+          }
+        ],
+        "visual": {
+          "topicId": "practice-small-lp",
+          "figure": 0
+        }
+      },
+      "compare": [
+        "Does every basic solution you wrote satisfy both equations?",
+        "Did you check feasibility (no negative values) separately from the reduced costs?",
+        "Can you say why your final plan is optimal, not just feasible?"
+      ],
+      "notation": {
+        "caption": "Symbols and units in this problem",
+        "headers": [
+          "Symbol",
+          "Meaning",
+          "Units / role"
+        ],
+        "rows": [
+          [
+            "\\(x_1,x_2\\)",
+            "Tables and chairs made",
+            "items per day"
+          ],
+          [
+            "\\(x_3,x_4\\)",
+            "Unused wood and unused labor",
+            "wood units; hours"
+          ],
+          [
+            "\\(A,b,c\\)",
+            "Coefficients, available amounts, profit per item",
+            "model data"
+          ],
+          [
+            "\\(B\\)",
+            "Two columns of \\(A\\) chosen as a basis",
+            "matrix"
+          ]
+        ]
+      },
+      "equationWords": {}
+    },
+    {
+      "id": "board-optimality-check",
+      "title": "Use reduced costs to test two pottery bases",
+      "lectureIds": [
+        "simplex"
+      ],
+      "topicIds": [
+        "optimality-theorem"
+      ],
+      "kind": "lecture",
+      "assignment": "Companion practice",
+      "sources": [
+        "Board notes · latest simplex class, “Correctness of the simplex method” (10 supplied photos, received 1 December 2026; class date not confirmed)",
+        "Practice question written for this site; not from the board or a homework set"
+      ],
+      "prompt": "The pottery model in standard form: maximize \\(Z=40x_1+50x_2\\) subject to \\(x_1+2x_2+x_3=40\\) (labor hours) and \\(4x_1+3x_2+x_4=120\\) (pounds of clay), with all four variables \\(\\ge0\\). Here \\(x_1\\) is bowls, \\(x_2\\) mugs, \\(x_3\\) unused labor and \\(x_4\\) unused clay, so \\(A=\\begin{pmatrix}1&2&1&0\\\\4&3&0&1\\end{pmatrix}\\), \\(b=(40,120)^T\\) and \\(c=(40,50,0,0)^T\\). Look at two bases: \\(B=[A_1\\ A_3]\\) (point C) and \\(B=[A_1\\ A_4]\\) (point D).",
+      "tables": [],
+      "tasks": [
+        "For each basis, compute \\(x_B=B^{-1}b\\) and say whether the basic solution is feasible.",
+        "Compute \\(c_B^TB^{-1}\\) and the reduced costs of the two nonbasic variables.",
+        "Use the optimality theorem to say what you can conclude about each point. If one can be improved, say how."
+      ],
+      "hints": [
+        {
+          "title": "Invert a 2 × 2 matrix",
+          "body": "For \\(\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) the inverse is \\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\). Multiply back to check that you get the identity."
+        },
+        {
+          "title": "Reduced cost of one column",
+          "body": "\\(\\bar c_j=c_j-(c_B^TB^{-1})A_j\\). Basic columns always give 0, so only the two nonbasic columns need work."
+        },
+        {
+          "title": "Check both conditions",
+          "body": "The theorem needs a feasible basic solution and all reduced costs at most zero. Check these separately for C and for D."
+        }
+      ],
+      "solution": {
+        "label": "Worked solution written for this site",
+        "body": "Point C: \\(B=\\begin{pmatrix}1&1\\\\4&0\\end{pmatrix}\\), \\(B^{-1}=\\begin{pmatrix}0&1/4\\\\1&-1/4\\end{pmatrix}\\), so \\((x_1,x_3)=(30,10)\\). Feasible. With \\(c_B=(40,0)^T\\), \\(c_B^TB^{-1}=(0,10)\\). Reduced costs: \\(\\bar c_2=50-(0\\cdot2+10\\cdot3)=20\\) and \\(\\bar c_4=0-10=-10\\). Mugs have a positive reduced cost, so the theorem does not certify C, and making mugs can raise profit.\nTo improve C, let \\(x_2\\) enter. Its column becomes \\(B^{-1}A_2=(3/4,5/4)^T\\). Ratios: \\(30/(3/4)=40\\) and \\(10/(5/4)=8\\). The smaller one wins, so \\(x_3\\) leaves and \\(x_2=8\\), \\(x_1=30-\\tfrac34\\cdot8=24\\): point B, profit 1,360.\nPoint D: \\(B=\\begin{pmatrix}1&0\\\\4&1\\end{pmatrix}\\), \\(B^{-1}=\\begin{pmatrix}1&0\\\\-4&1\\end{pmatrix}\\), so \\((x_1,x_4)=(40,-40)\\). Not feasible: unused clay cannot be negative. With \\(c_B=(40,0)^T\\), \\(c_B^TB^{-1}=(40,0)\\). Reduced costs: \\(\\bar c_2=50-80=-30\\) and \\(\\bar c_3=0-40=-40\\).\nBoth reduced costs at D are negative, but the theorem only applies to feasible basic solutions, so it says nothing about D. D's profit of 1,600 is higher than the true optimum of 1,360 only because it breaks the clay limit.",
+        "sections": [],
+        "tables": []
+      },
+      "compare": [
+        "Does every basic solution you wrote satisfy both equations?",
+        "Did you check feasibility (no negative values) separately from the reduced costs?",
+        "Can you say why your final plan is optimal, not just feasible?"
+      ],
+      "notation": {
+        "caption": "Symbols and units in this problem",
+        "headers": [
+          "Symbol",
+          "Meaning",
+          "Units / role"
+        ],
+        "rows": [
+          [
+            "\\(x_1,x_2\\)",
+            "Bowls and mugs made",
+            "items per day"
+          ],
+          [
+            "\\(x_3,x_4\\)",
+            "Unused labor and unused clay",
+            "hours; pounds"
+          ],
+          [
+            "\\(A_j\\)",
+            "Column \\(j\\) of \\(A\\)",
+            "coefficients of variable j"
+          ],
+          [
+            "\\(B,N\\)",
+            "Basis columns and the remaining columns",
+            "matrices"
+          ],
+          [
+            "\\(c_B,c_N\\)",
+            "Profit per unit of basic and nonbasic variables",
+            "dollars per unit"
+          ],
+          [
+            "\\(\\bar c_j\\)",
+            "Reduced cost of variable \\(j\\)",
+            "dollars per unit"
+          ]
+        ]
+      },
+      "equationWords": {}
+    },
+    {
+      "id": "board-canonical-tableau",
+      "title": "Build a canonical tableau straight from a basis",
+      "lectureIds": [
+        "simplex"
+      ],
+      "topicIds": [
+        "canonical-tableau"
+      ],
+      "kind": "lecture",
+      "assignment": "Companion practice",
+      "sources": [
+        "Board notes · latest simplex class, “Correctness of the simplex method” (10 supplied photos, received 1 December 2026; class date not confirmed)",
+        "Practice question written for this site; not from the board or a homework set"
+      ],
+      "prompt": "The pottery model in standard form: maximize \\(Z=40x_1+50x_2\\) subject to \\(x_1+2x_2+x_3=40\\) (labor hours) and \\(4x_1+3x_2+x_4=120\\) (pounds of clay), with all four variables \\(\\ge0\\). Here \\(x_1\\) is bowls, \\(x_2\\) mugs, \\(x_3\\) unused labor and \\(x_4\\) unused clay, so \\(A=\\begin{pmatrix}1&2&1&0\\\\4&3&0&1\\end{pmatrix}\\), \\(b=(40,120)^T\\) and \\(c=(40,50,0,0)^T\\). Use the basis \\(B=[A_2\\ A_4]\\): mugs and unused clay are basic (point A).",
+      "tables": [],
+      "tasks": [
+        "Write \\(B\\), \\(N\\), \\(c_B\\) and \\(c_N\\), and compute \\(B^{-1}\\).",
+        "Compute \\(B^{-1}b\\), every column of \\(B^{-1}A\\) and the reduced-cost row \\(\\bar c^T=c^T-c_B^TB^{-1}A\\).",
+        "Fill in the canonical tableau. Which variable should enter next, and which one leaves?"
+      ],
+      "hints": [
+        {
+          "title": "Keep the column order",
+          "body": "\\(B\\) uses columns 2 and 4 of \\(A\\): \\(B=\\begin{pmatrix}2&0\\\\3&1\\end{pmatrix}\\). Use \\(c_B=(50,0)^T\\) in the same order."
+        },
+        {
+          "title": "The basic columns become unit columns",
+          "body": "After multiplying by \\(B^{-1}\\), the columns of \\(x_2\\) and \\(x_4\\) must read \\((1,0)^T\\) and \\((0,1)^T\\). If they do not, recheck \\(B^{-1}\\)."
+        },
+        {
+          "title": "Choose the pivot",
+          "body": "Enter a variable with a positive reduced cost. Divide each value by the positive entries in that column; the row with the smallest ratio leaves."
+        }
+      ],
+      "solution": {
+        "label": "Worked solution written for this site",
+        "body": "\\(B=[A_2\\ A_4]=\\begin{pmatrix}2&0\\\\3&1\\end{pmatrix}\\), \\(N=[A_1\\ A_3]=\\begin{pmatrix}1&1\\\\4&0\\end{pmatrix}\\), \\(c_B=(50,0)^T\\), \\(c_N=(40,0)^T\\). The inverse is \\(B^{-1}=\\begin{pmatrix}1/2&0\\\\-3/2&1\\end{pmatrix}\\).\n\\(B^{-1}b=(20,60)^T\\): 20 mugs and 60 pounds of unused clay. The rows of \\(B^{-1}A\\) are \\((1/2,\\ 1,\\ 1/2,\\ 0)\\) and \\((5/2,\\ 0,\\ -3/2,\\ 1)\\). Next, \\(c_B^TB^{-1}=(25,0)\\), so \\(\\bar c^T=(40,50,0,0)-(25,50,25,0)=(15,0,-25,0)\\). The profit is \\(c_B^TB^{-1}b=1000\\).\nBowls have reduced cost \\(+15\\), so \\(x_1\\) enters. Ratios: \\(20/(1/2)=40\\) and \\(60/(5/2)=24\\). Unused clay \\(x_4\\) leaves, and the next basis is \\([A_1\\ A_2]\\), the optimum B. This tableau is the same as the first pivot of the mugs-first route, reached without any pivoting.",
+        "sections": [],
+        "tables": [
+          {
+            "caption": "Canonical tableau for the basis of mugs and unused clay",
+            "headers": [
+              "Basic variable",
+              "Value",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_2\\)",
+                "20",
+                "1/2",
+                "1",
+                "1/2",
+                "0"
+              ],
+              [
+                "\\(x_4\\)",
+                "60",
+                "5/2",
+                "0",
+                "-3/2",
+                "1"
+              ],
+              [
+                "Reduced cost; profit 1000",
+                "—",
+                "15",
+                "0",
+                "-25",
+                "0"
+              ]
+            ]
+          }
+        ]
+      },
+      "compare": [
+        "Does every basic solution you wrote satisfy both equations?",
+        "Did you check feasibility (no negative values) separately from the reduced costs?",
+        "Can you say why your final plan is optimal, not just feasible?"
+      ],
+      "notation": {
+        "caption": "Symbols and units in this problem",
+        "headers": [
+          "Symbol",
+          "Meaning",
+          "Units / role"
+        ],
+        "rows": [
+          [
+            "\\(x_1,x_2\\)",
+            "Bowls and mugs made",
+            "items per day"
+          ],
+          [
+            "\\(x_3,x_4\\)",
+            "Unused labor and unused clay",
+            "hours; pounds"
+          ],
+          [
+            "\\(A_j\\)",
+            "Column \\(j\\) of \\(A\\)",
+            "coefficients of variable j"
+          ],
+          [
+            "\\(B,N\\)",
+            "Basis columns and the remaining columns",
+            "matrices"
+          ],
+          [
+            "\\(c_B,c_N\\)",
+            "Profit per unit of basic and nonbasic variables",
+            "dollars per unit"
+          ],
+          [
+            "\\(\\bar c_j\\)",
+            "Reduced cost of variable \\(j\\)",
+            "dollars per unit"
+          ]
+        ]
+      },
+      "equationWords": {}
     },
     {
       "id": "quarterly-cash-balances",

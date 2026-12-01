@@ -4,15 +4,29 @@ A student-built study companion for **Introduction to Decision Making (70160513-
 
 **[Open the study website](https://lenniaconrad.github.io/thu-decision-making/)** · [Read the lectures](https://lenniaconrad.github.io/thu-decision-making/lectures.html) · [Practice with hints](https://lenniaconrad.github.io/thu-decision-making/practice.html)
 
-The reader follows the white, purple and teal design of the Intro to AI and EEE companions. It contains 75 topics in eight reading sections: foundations and airline pricing; LP formulation and geometry; sensitivity analysis; simplex and bases; computer solution; modeling examples; assignment practice; and exam review. The course materials index links all four chapters, the COPT practical tutorial, all seven problem sets, board notes, exam models and the available official answer keys. Repeated Chapter 2 material is consolidated.
+The reader follows the white, purple and teal design of the Intro to AI and EEE companions. It contains 78 topics in eight reading sections: foundations and airline pricing; LP formulation and geometry; sensitivity analysis; simplex and bases; computer solution; modeling examples; assignment practice; and exam review. The course materials index links all four chapters, the COPT practical tutorial, all seven problem sets, board notes, exam models and the available official answer keys. Repeated Chapter 2 material is consolidated.
 
 - Reflowed explanations, equations, worked examples and native HTML/SVG graphs. No embedded slides or copied teaching images.
 - Experiments for break-even, airline fares, feasible production, objective coefficients and labor availability.
 - Search (including Homework/Assignment aliases), direct links, whole-section reading and printing, keyboard navigation, and controls retained within the current browser tab.
 - Accessible source-data tables, selectable LP/command/Python examples, downloadable COPT scripts, and native feasible-region graphs for the graphical assignments.
-- Practice for every lecture section: 36 exercises covering all seven homework sets plus board-note, exam and solver examples, three progressive hints each, a private working area, hidden comparison solutions, checklists and graphical comparisons where relevant.
+- Practice for every lecture section: 39 exercises covering all seven homework sets plus board-note, exam and solver examples, three progressive hints each, a private working area, hidden comparison solutions, checklists and graphical comparisons where relevant.
 - Session-only reading and practice state. No account, analytics, completion dashboard or permanent progress record. Working notes stay in the current browser tab; nothing is submitted.
 - Lecturer portrait and official profile links, with image provenance in `assets/ATTRIBUTIONS.json`.
+
+## 1 December update
+
+Added the latest board notes, “Correctness of the simplex method”, from 10 supplied photos (received 1 December; the class date is not confirmed). Three new lessons in the simplex section:
+
+- **Every basis is a point**: the six pottery bases drawn in the (x2, x3) plane and in (x1, x2, x3) space as native SVG, with a table of all six basic solutions.
+- **Why the simplex stopping rule is correct**: the optimality theorem (reduced costs ≤ 0 at a basic feasible solution means optimal) with its proof in four steps.
+- **Derive the canonical tableau and the reduced cost**: the tableau in matrix form, the reduced-cost definition, and the pottery tableau built straight from the inverse basis.
+
+Board corrections are stated on the page: D = (40, 0, 0) with Z = 1600 and E = (0, 40, −40) are basic but infeasible, so 1,600 and 2,000 are not reachable profits; the Z = 1200 line crosses the x2 axis at 40/3, not at the nearby tick labeled 10; the split objective is max, not min. Parts that were not on the board (the wiped table of bases, remarks after the theorem, the sign-convention note) carry an “Added for study” tag. Three new practice questions with three hints each; one uses a small made-up model and is labeled as such.
+
+No other board photos for this course were found in earlier Claude Code or Codex sessions or in WeChat temporary files. The photos show people and are not part of this repository or the site; `content/source-coverage.json` lists them by hash only.
+
+`python3 scripts/audit-board-correctness.py` recomputes every basis, both pictures, all reduced costs and the practice models with exact fractions and HiGHS. `test-board-correctness.cjs` checks the new pages, figures, labels and practice. Desktop and 390 px mobile layouts were checked headlessly with Playwright; a CSS fix keeps KaTeX's hidden MathML inside each horizontal scroller, so wide formulas no longer make whole pages scroll sideways on phones.
 
 ## 18 November update
 
@@ -73,7 +87,7 @@ node scripts/build-practice-content.cjs
 
 Practice questions live in `content/practice.json`; `practice-index.js` contains only lightweight reader links, while `practice-content.js` loads full exercises on the practice page. Homework wording is restated from the course files; added hints and solver exercises are labeled. Official answer keys are distinguished from independently derived answers, and expected Excel values do not pretend an actual workbook was run.
 
-The DOM tests cover all 75 topics and 36 practice exercises, source tables, code blocks, downloads, material-index routes, privacy exclusions, and source-page coverage, visible-source fidelity regressions, and lecture audit coverage, as well as the existing controls and print lifecycle. Practice tests exercise progressive hints, hidden solutions, graphs, comparison checks, notes, reset, session restoration, blocked storage, invalid routes and lecture entry points. They do not replace a browser rendering engine. Browser layout and actual print-dialog rendering were not visually tested in this environment because no browser surface was available.
+The DOM tests cover all 78 topics and 39 practice exercises, source tables, code blocks, downloads, material-index routes, privacy exclusions, and source-page coverage, visible-source fidelity regressions, and lecture audit coverage, as well as the existing controls and print lifecycle. Practice tests exercise progressive hints, hidden solutions, graphs, comparison checks, notes, reset, session restoration, blocked storage, invalid routes and lecture entry points. They do not replace a browser rendering engine. Browser layout and actual print-dialog rendering were not visually tested in this environment because no browser surface was available.
 
 Only an explicit allowlist of runtime files is copied into `.build/site`. Built HTML references content-hashed script/style URLs so a refreshed page loads the corrected course content rather than reusing an older cached bundle. GitHub Actions runs the checks and publishes successful `main` builds to GitHub Pages. Source PDFs, local review images and test dependencies are not deployed.
 

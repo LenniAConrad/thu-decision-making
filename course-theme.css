@@ -71,7 +71,7 @@ body{font-size:1rem}button:hover{background:#f3eef9;border-color:#b9a4d1}.primar
 .lecture-table-wrap th,.lecture-table-wrap td{padding:13px 16px;border-bottom:1px solid #e3e8ed;text-align:left;vertical-align:top}
 .lecture-table-wrap thead th{font-weight:600;background:#f4f8f9;color:#304154}
 .lecture-table-wrap tbody th{font-weight:500;min-width:95px}
-.lecture-worked{margin:34px 0}.lecture-worked h3{font-size:1.2rem;color:#344354;margin:0 0 16px;line-height:1.45}
+.lecture-worked{margin:34px 0}.lecture-added{border-left:4px solid #c9b6e0;padding-left:16px}.origin-tag{display:inline-block;margin:-6px 0 12px;padding:2px 10px;border-radius:999px;background:var(--lime);color:var(--accent);font-size:.8rem;font-weight:600}.lecture-worked h3{font-size:1.2rem;color:#344354;margin:0 0 16px;line-height:1.45}
 .landing-professor{display:flex!important;gap:18px;align-items:flex-start;padding:28px 0 0!important;margin:0!important;border-top:1px solid #e3e8ed}
 .landing-professor img{width:68px;height:68px;flex:0 0 68px;border:1px solid #e2e7ec;border-radius:50%;object-fit:cover;object-position:center 25%}
 .landing-professor>div{min-width:0}.landing-professor>div>span{display:block;color:#627185;font-size:.77rem;margin-bottom:4px}
@@ -163,3 +163,5 @@ body{font-size:1rem}button:hover{background:#f3eef9;border-color:#b9a4d1}.primar
 .course-update h2{margin:.25rem 0 .65rem;font-size:1.65rem;color:#30243e}
 .course-update p{max-width:75ch;line-height:1.65}
 @media print{.course-update{background:none;border-color:#bbb}}
+/* Keep KaTeX's hidden, absolutely positioned MathML inside each horizontal scroller so wide formulas never widen the page on phones. */
+.equation-pair,.lecture-equation,.lecture-table-wrap,.native-drawing{position:relative}

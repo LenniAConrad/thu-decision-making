@@ -32,6 +32,9 @@
     "lp-matrices",
     "rank-and-basis",
     "basic-solutions",
+    "bases-as-points",
+    "optimality-theorem",
+    "canonical-tableau",
     "spreadsheet",
     "reports",
     "aircraft",
@@ -180,6 +183,19 @@
       "The board’s partitioned objective appears to say min despite the maximization pottery objective. Reordering columns does not reverse the objective; retained maximization and explained that fact.",
       "Current midterm transportation conditions come from the released workbook. Only solution files, not a current question paper, were found.",
       "No personal submissions or assessment results are included. Original photos remain outside the public repository."
+    ]
+  },
+  "latestBoardReview": {
+    "date": "2026-12-01",
+    "scope": "10 supplied photos of the latest simplex class, “Correctness of the simplex method” (received 1 December 2026; class date not confirmed; several views overlap). Searched earlier Claude Code and Codex transcripts and WeChat temporary images for further board photos of this course; none beyond the 20 already used and these 10 were found.",
+    "notes": [
+      "Transcribed from the board: pottery standard and matrix form, definitions 1–5 (basis, basic/nonbasic columns and variables, cost vector), the basic solution for B=[A3 A4], the (x2,x3) and (x1,x2,x3) pictures, the optimality theorem and proof, the canonical tableau derivation and the reduced-cost definition.",
+      "Checked every number independently (scripts/audit-board-correctness.py). Board arithmetic for x1, x4, Z=1600-30x2-40x3, the Z=1200 crossing 40/3 and x2=32 on the Z=1600 floor line is correct.",
+      "Correction: D=(40,0,0) is shown with Z=1600; it is a basic but infeasible solution (x4=-40), so 1600 is not attainable. E=(0,40,-40), i.e. (40,-40) in the (x2,x3) picture, is also infeasible. Both have nonpositive reduced costs, which the page uses to show why the theorem needs feasibility.",
+      "Correction: in the (x2,x3) sketch the Z=1200 line is drawn near a tick labeled 10 on the x2 axis; the exact crossing is 40/3.",
+      "The board again first wrote min for the partitioned objective and then corrected it to max.",
+      "Added for study and labeled on the page: the full table of six bases (only the row for (x2,x4) survived before the board was wiped), the feasibility and one-way remarks after the theorem, the numeric pottery canonical tableau and the sign-convention note. Three practice questions are written for this site.",
+      "The photos show people and are not part of this repository or the deployed site."
     ]
   }
 }

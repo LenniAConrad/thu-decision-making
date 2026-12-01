@@ -17,7 +17,7 @@ clean(lectures);clean(require('./content/practice.json'));
  p.close();
  p=await page('lectures.html','#simplex/all');
  event(p.w,p.w,'beforeprint');
- assert.equal(p.d.querySelectorAll('.lecture-topic').length,6);
+ assert.equal(p.d.querySelectorAll('.lecture-topic').length,9);
  assert.ok(p.d.querySelector('svg[aria-label*="simplex routes"]'));
  event(p.w,p.w,'afterprint');p.close();
  p=await page('index.html');

@@ -1,5 +1,5 @@
 {
-  "updated": "18 November 2026",
+  "updated": "1 December 2026",
   "items": [
     {
       "id": "chapter-1",
@@ -270,7 +270,7 @@
     {
       "id": "board-today",
       "title": "18 November board notes: quarterly cash flow and bases",
-      "label": "Today’s board notes",
+      "label": "Board notes · 18 November",
       "group": "Board notes and exam review",
       "files": [
         "Board notes · 18 November 2026 (8 supplied photos)"
@@ -284,6 +284,34 @@
         {
           "title": "Matrix notation and bases",
           "href": "lectures.html#simplex/lp-matrices"
+        }
+      ]
+    },
+    {
+      "id": "board-correctness",
+      "title": "Latest board notes: why the simplex method is correct",
+      "label": "Board notes · latest class",
+      "group": "Board notes and exam review",
+      "files": [
+        "Board notes · latest simplex class (10 supplied photos, received 1 December 2026; class date not confirmed)"
+      ],
+      "description": "All six pottery bases drawn as points in two pictures, the optimality theorem with its proof, and the canonical tableau with the reduced cost. Board slips about the infeasible points D and E are corrected; the wiped table of bases is recalculated. Three new practice questions with hints.",
+      "links": [
+        {
+          "title": "Every basis is a point",
+          "href": "lectures.html#simplex/bases-as-points"
+        },
+        {
+          "title": "Why the stopping rule is correct",
+          "href": "lectures.html#simplex/optimality-theorem"
+        },
+        {
+          "title": "Derive the canonical tableau",
+          "href": "lectures.html#simplex/canonical-tableau"
+        },
+        {
+          "title": "Practice with hints",
+          "href": "practice.html#simplex/board-bases-small-lp"
         }
       ]
     },
@@ -353,5 +381,5 @@
       ]
     }
   ],
-  "status": "The midterm is complete. New board notes cover simplex and bases; Homework 7 is final-exam material."
+  "status": "The midterm is complete. New board notes prove why the simplex method stops at the optimum; Homework 7 is final-exam material."
 }

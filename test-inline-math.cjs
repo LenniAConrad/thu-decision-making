@@ -23,7 +23,7 @@ function check(root){
  const lectures=require('./content/lectures.json');
  const guided=lectures.flatMap(l=>l.topics).filter(t=>t.notation);
  assert.equal(p.d.querySelectorAll('.symbol-guide').length,guided.length);
- assert.equal(guided.length,71);
+ assert.equal(guided.length,74);
  for(const t of guided){assert.ok(t.notation.rows.every(r=>r.length===3&&r.every(Boolean)));assert.ok(p.d.querySelector('#topic-'+t.id+' .symbol-guide table'));}
  p.close();
  const data=require('./content/practice.json');p=await page('practice.html');

@@ -2209,9 +2209,165 @@
       ],
       "kind": "board-photo",
       "context": "Private supplied evidence; some views overlap. Recreated explanations and figures only are published."
+    },
+    {
+      "file": "board-2026-12-01-01.png",
+      "sha256": "87bf24d8bb73db2fb75fd852c9d258290208bc8a5bd07bc7cf54d7410e714109",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points",
+            "optimality-theorem"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-02.png",
+      "sha256": "668256f8ae9e7f6a50174869556d22e21d322250b55dd19b7265ea173a0eb7a0",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points",
+            "optimality-theorem",
+            "canonical-tableau"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-03.png",
+      "sha256": "79ec1f3574c7f92b95923a4ce05607237272749972c5af387c5466a45214953d",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points",
+            "optimality-theorem"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-04.png",
+      "sha256": "678597fa80501e1606276d209cc3197b980b1e69ed4ae673bb4d18569e53335b",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points",
+            "canonical-tableau"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-05.png",
+      "sha256": "ed0b913b30fc003047175c1b9e60b0d031ee92186a65c8521ab9b2a067a61c56",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points",
+            "canonical-tableau"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-06.jpg",
+      "sha256": "98039e303ef262c4817e0f20c94a11fcdb1265ea3b9be7d7d75ddfd4eb998d2c",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-07.png",
+      "sha256": "4e78e6c82f05961a6383ae0a4eb966b2bbe913509b2cafc1d7852030b2d26376",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-08.png",
+      "sha256": "46f44f960200a632e0b639a466530b9b002de73cc33c55d757d3f321b4200a00",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-09.jpg",
+      "sha256": "d2fcc8651b518b92a0673c1cc4d4e609535beb7c88c169e454a37f7e5ab54adf",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+    },
+    {
+      "file": "board-2026-12-01-10.jpg",
+      "sha256": "b18686207c0d217af2f125a379187f5c9db96fee217e7491c3cb82797eabd95e",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "bases-as-points"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
     }
   ],
-  "updated": "2026-11-18",
+  "updated": "2026-12-01",
   "supplementalFiles": [
     {
       "file": "Midterm Exam.zip",

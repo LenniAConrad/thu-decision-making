@@ -1395,10 +1395,11 @@
   {
     "id": "simplex",
     "title": "Solve an LP by the simplex method",
-    "subtitle": "Board notes · early November and 18 November",
+    "subtitle": "Board notes · early November, 18 November and the latest class",
     "outcomes": [
       "Convert inequalities to standard form and follow the pottery pivots in algebra and tableaux.",
-      "Read matrices, remove redundant rows and distinguish a basis from a basic feasible solution."
+      "Read matrices, remove redundant rows and distinguish a basis from a basic feasible solution.",
+      "See every basis as a point, prove the stopping rule and derive the canonical tableau."
     ],
     "topics": [
       {
@@ -1862,6 +1863,378 @@
                 "0, 0, 40, 120",
                 "Yes",
                 "0"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bases-as-points",
+        "title": "Every basis is a point: two pictures of the pottery model",
+        "body": "The simplex method only moves between basic feasible solutions. Before proving that this is enough, it helps to see all of them. This lesson draws every basis of the pottery model in two ways.\nQuick recap. The pottery model makes \\(x_1\\) bowls and \\(x_2\\) mugs per day and earns \\(Z=40x_1+50x_2\\) dollars. Labor allows \\(x_1+2x_2\\le40\\) hours and clay allows \\(4x_1+3x_2\\le120\\) pounds. Adding unused labor \\(x_3\\) (hours) and unused clay \\(x_4\\) (pounds) turns both limits into equations, marked (*):\n$$x_1+2x_2+x_3=40,\\qquad 4x_1+3x_2+x_4=120,\\qquad x_1,x_2,x_3,x_4\\ge0.$$\nIn matrix form this is \\(\\max c^Tx\\) subject to \\(Ax=b\\), \\(x\\ge0\\), with \\(A=\\begin{pmatrix}1&2&1&0\\\\4&3&0&1\\end{pmatrix}\\), \\(b=(40,120)^T\\) and \\(c=(40,50,0,0)^T\\).\nA basis \\(B\\) is a square, full-rank choice of columns of \\(A\\). The other columns form \\(N\\). Their variables are the basic variables \\(x_B\\) and the nonbasic variables \\(x_N\\), and the cost vector splits the same way into \\(c_B\\) and \\(c_N\\). The constraints read \\(Bx_B+Nx_N=b\\). Setting \\(x_N=0\\) gives the basic solution \\(x_B=B^{-1}b\\). For example, \\(B=[A_3\\ A_4]\\) is the identity matrix, so \\(x=(0,0,40,120)^T\\): nothing is made and all labor and clay is unused. Splitting the objective into \\(c_B^Tx_B+c_N^Tx_N\\) only reorders the variables; the problem is still a maximization.\nPicture 1: the \\((x_2,x_3)\\) plane. Four variables and two equations leave two free variables. Keep mugs \\(x_2\\) and unused labor \\(x_3\\) as the coordinates and solve (*) for the other two:\n$$x_1=40-2x_2-x_3,\\qquad x_4=-40+5x_2+4x_3.$$\nPut the first line into the profit:\n$$Z=40(40-2x_2-x_3)+50x_2=1600-30x_2-40x_3.$$\nNow each of the four variables is a line in this plane. \\(x_2=0\\) and \\(x_3=0\\) are the axes, \\(x_1=0\\) is the line \\(2x_2+x_3=40\\), and \\(x_4=0\\) is the line \\(5x_2+4x_3=40\\). A plan is feasible when all four values are zero or more, which is the shaded area O–C–B–A in the first figure.\nA basis sets its two nonbasic variables to zero, so each basis is the crossing of two of these four lines. Four lines cross in six places, one for each of the six bases. Four crossings are corners of the shaded area; D and E lie outside it.\nProfit drops by 30 for each mug in this picture and by 40 for each unused labor hour, so it grows toward the lower left. The dashed line \\(Z=1200\\) passes through C at \\((0,10)\\) and meets the \\(x_2\\) axis where \\(30x_2=400\\), so \\(x_2=40/3\\approx13.33\\). Pushing the line further down and left, the last feasible point it touches is B at \\((8,0)\\), with \\(Z=1360\\). D sits at the origin of this picture and would earn \\(Z=1600\\), but there \\(x_4=-40\\): it needs 160 pounds of clay when only 120 exist.\nPicture 2: the \\((x_1,x_2,x_3)\\) space. This time keep three variables and solve only for unused clay, \\(x_4=120-4x_1-3x_2\\). The labor equation \\(x_1+2x_2+x_3=40\\) is a flat triangle with corners \\((40,0,0)\\), \\((0,20,0)\\) and \\((0,0,40)\\). The clay rule \\(4x_1+3x_2\\le120\\) is an upright wall that cuts the corner \\((40,0,0)\\) off that triangle. What is left is the same four-cornered region O, A, B, C.\nIn this view D is \\((40,0,0)\\), with profit \\(40\\cdot40=1600\\). The line \\(40x_1+50x_2=1600\\) drawn on the floor meets the mug axis at \\(x_2=1600/50=32\\). Since the best feasible profit is 1,360, no point on that line is feasible. E is \\((0,40,-40)\\): 40 mugs need 80 labor hours, so unused labor would be −40, and its profit \\(50\\cdot40=2000\\) is not reachable either.",
+        "sections": [
+          {
+            "title": "Corrections to the board",
+            "body": "D is not a feasible corner. The board writes D as \\((40,0,0)\\) with \\(Z=1600\\). That is D's profit as a basic solution, but D breaks the clay limit (\\(x_4=-40\\)). It is not a candidate answer, and a profit of 1,600 cannot be reached.\nE is not feasible either. Its coordinates are \\((40,-40)\\) in the \\((x_2,x_3)\\) picture and \\((0,40,-40)\\) in 3-D; both say \\(x_3=-40\\).\nIn the \\((x_2,x_3)\\) sketch the line \\(Z=1200\\) is drawn meeting the \\(x_2\\) axis near a mark labeled 10. The exact crossing is \\(40/3\\approx13.33\\), as calculated next to the sketch.\nThe board first wrote “min” in front of the split objective \\([c_B^T\\ c_N^T]\\) and then corrected it to “max”."
+          },
+          {
+            "title": "The table of all six bases",
+            "origin": "Added for study · not written on the board",
+            "body": "The board started a table with columns \\(x_B\\), \\(x\\) and “BFS?”, but only the first row, \\(x_B=(x_2,x_4)=(20,60)\\), \\(x=(0,20,0,60)\\), feasible, survived before it was wiped. The full table below is calculated for this page. Each row sets the two variables that are not listed to zero and solves (*) for the other two."
+          }
+        ],
+        "sources": [
+          "Board notes · latest simplex class, “Correctness of the simplex method” (10 supplied photos, received 1 December 2026; class date not confirmed)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x_1,x_2\\)",
+              "Bowls and mugs made",
+              "items per day"
+            ],
+            [
+              "\\(x_3,x_4\\)",
+              "Unused labor and unused clay (slack)",
+              "hours; pounds"
+            ],
+            [
+              "\\(Z\\)",
+              "Profit",
+              "dollars per day"
+            ],
+            [
+              "\\(A,b,c\\)",
+              "Coefficient matrix, right-hand sides, profit per unit",
+              "model data"
+            ],
+            [
+              "\\(B,N\\)",
+              "Columns chosen as the basis; the remaining columns",
+              "matrices"
+            ],
+            [
+              "\\(x_B,x_N\\)",
+              "Basic and nonbasic variables",
+              "same units as the variables"
+            ],
+            [
+              "O, A, B, C, D, E",
+              "Names of the six basic solutions in the pictures (labels, not variables)",
+              "labels"
+            ]
+          ]
+        },
+        "equationWords": {
+          "x_1+2x_2+x_3=40,\\qquad 4x_1+3x_2+x_4=120,\\qquad x_1,x_2,x_3,x_4\\ge0.": "\\begin{gathered}\\text{bowls}+2\\,\\text{mugs}+\\text{unused labor}=40,\\\\ 4\\,\\text{bowls}+3\\,\\text{mugs}+\\text{unused clay}=120,\\\\ \\text{all four}\\ge0.\\end{gathered}",
+          "x_1=40-2x_2-x_3,\\qquad x_4=-40+5x_2+4x_3.": "\\begin{gathered}\\text{bowls}=40-2\\,\\text{mugs}-\\text{unused labor},\\\\ \\text{unused clay}=-40+5\\,\\text{mugs}+4\\,\\text{unused labor}.\\end{gathered}",
+          "Z=40(40-2x_2-x_3)+50x_2=1600-30x_2-40x_3.": "\\text{profit}=40(40-2\\,\\text{mugs}-\\text{unused labor})+50\\,\\text{mugs}=1600-30\\,\\text{mugs}-40\\,\\text{unused labor}."
+        },
+        "tables": [
+          {
+            "caption": "All six pottery bases as points (only row A was on the board; the rest is calculated)",
+            "headers": [
+              "Point",
+              "Basic variables",
+              "Plan \\((x_1,x_2,x_3,x_4)\\)",
+              "Feasible?",
+              "Profit Z ($)",
+              "Position in the \\((x_2,x_3)\\) picture"
+            ],
+            "rows": [
+              [
+                "O",
+                "\\(x_3,x_4\\)",
+                "(0, 0, 40, 120)",
+                "Yes",
+                "0",
+                "(0, 40)"
+              ],
+              [
+                "A",
+                "\\(x_2,x_4\\)",
+                "(0, 20, 0, 60)",
+                "Yes",
+                "1,000",
+                "(20, 0)"
+              ],
+              [
+                "B",
+                "\\(x_1,x_2\\)",
+                "(24, 8, 0, 0)",
+                "Yes",
+                "1,360 (best)",
+                "(8, 0)"
+              ],
+              [
+                "C",
+                "\\(x_1,x_3\\)",
+                "(30, 0, 10, 0)",
+                "Yes",
+                "1,200",
+                "(0, 10)"
+              ],
+              [
+                "D",
+                "\\(x_1,x_4\\)",
+                "(40, 0, 0, −40)",
+                "No",
+                "1,600 (not reachable)",
+                "(0, 0)"
+              ],
+              [
+                "E",
+                "\\(x_2,x_3\\)",
+                "(0, 40, −40, 0)",
+                "No",
+                "2,000 (not reachable)",
+                "(40, −40)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "optimality-theorem",
+        "title": "Why the simplex stopping rule is correct",
+        "body": "So far the simplex method stopped when every number in the cost row was zero or negative. This lesson proves that the rule never stops too early.\nThe numbers in that row are the reduced costs. For a basis \\(B\\) they compare each variable's own profit with the profit it would push out of the basic variables:\n$$\\bar c^T=c^T-c_B^TB^{-1}A=\\begin{bmatrix}0 & c_N^T-c_B^TB^{-1}N\\end{bmatrix}.$$\nThe basic part is always zero. The next lesson shows that this is exactly the cost row of the tableau.\nTheorem. Take a maximization problem in standard form and a basic feasible solution \\(x\\) with basis \\(B\\). If \\(\\bar c^T\\le0\\), then \\(x\\) is optimal.\nStep 1. Write \\(x=(x_B,x_N)=(B^{-1}b,0)\\) and take any feasible plan \\(y=(y_B,y_N)\\). Both satisfy the constraints, so their difference satisfies them with a zero right-hand side:\n$$A(y-x)=Ay-Ax=b-b=0.$$\nStep 2. Split the same product into the basic and nonbasic columns. Then the change in the basic variables is fixed by the change in the nonbasic ones:\n$$B(y_B-x_B)+N(y_N-x_N)=0\\quad\\Rightarrow\\quad y_B-x_B=-B^{-1}N(y_N-x_N).$$\nStep 3. Compare the two profits and replace the basic part using step 2:\n$$c^Ty-c^Tx=c_B^T(y_B-x_B)+c_N^T(y_N-x_N)=(c_N^T-c_B^TB^{-1}N)(y_N-x_N).$$\nStep 4. The first factor is the nonbasic part of \\(\\bar c\\), which is zero or negative by assumption. The second factor is \\(y_N-0=y_N\\), which is zero or more because \\(x_N=0\\) and \\(y\\) is feasible. So\n$$c^Ty-c^Tx=\\underbrace{(c_N^T-c_B^TB^{-1}N)}_{\\le0}\\,\\underbrace{y_N}_{\\ge0}\\le0.$$\nEvery feasible plan earns at most \\(c^Tx\\), so \\(x\\) is optimal.\nPottery check. At B the basic variables are bowls and mugs, \\(B=[A_1\\ A_2]\\), and \\(c_B^TB^{-1}=(40,50)B^{-1}=(16,6)\\). The reduced costs of unused labor and unused clay are \\(0-16=-16\\) and \\(0-6=-6\\). Both are negative and B is feasible, so 24 bowls and 8 mugs with profit $1,360 is optimal. This matches the last tableau in the simplex tableau lesson.",
+        "sections": [
+          {
+            "title": "What the theorem needs, and what it does not say",
+            "origin": "Added for study · not written on the board",
+            "body": "The plan must be feasible. At D the profit written through the nonbasic variables is the one from picture 1, \\(Z=1600-30x_2-40x_3\\). Its reduced costs, \\(-30\\) and \\(-40\\), are all negative, yet D is not a feasible plan. E also has negative reduced costs, \\(-80/3\\) and \\(-50/3\\), and is infeasible too. The proof used that \\(x\\) itself is feasible; without that, it says nothing. Among the four feasible bases, only B passes the test.\nAt C, for comparison, the reduced costs are \\(+20\\) for mugs and \\(-10\\) for unused clay. Mugs can still raise profit, which is exactly the second step of the bowls-first route.\nThe rule works in one direction. When every reduced cost is \\(\\le0\\), the plan is optimal. A positive reduced cost usually means the plan can be improved, but not always: if a basic variable is zero (a degenerate plan), a pivot can change the basis without moving the point. For a minimization problem the signs flip: stop when every reduced cost is \\(\\ge0\\)."
+          }
+        ],
+        "check": {
+          "question": "At D the reduced costs of \\(x_2\\) and \\(x_3\\) are −30 and −40. What does the optimality theorem say about D?",
+          "options": [
+            "D is optimal with profit 1,600",
+            "Nothing: D is not a feasible plan, so the theorem does not apply",
+            "The model is unbounded"
+          ],
+          "answer": 1,
+          "explanation": "The theorem starts from a basic feasible solution. D needs 160 pounds of clay but only 120 exist (\\(x_4=-40\\)). The best feasible plan is B with profit 1,360."
+        },
+        "sources": [
+          "Board notes · latest simplex class, “Correctness of the simplex method” (10 supplied photos, received 1 December 2026; class date not confirmed)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(x\\)",
+              "The basic feasible solution being tested",
+              "variable values"
+            ],
+            [
+              "\\(y\\)",
+              "Any other feasible plan",
+              "variable values"
+            ],
+            [
+              "\\(B,N\\)",
+              "Basis columns and the remaining columns of \\(A\\)",
+              "matrices"
+            ],
+            [
+              "\\(c_B,c_N\\)",
+              "Profit per unit of the basic and nonbasic variables",
+              "dollars per unit"
+            ],
+            [
+              "\\(\\bar c\\)",
+              "Reduced costs, one per variable",
+              "dollars per unit"
+            ],
+            [
+              "\\(B^{-1}\\)",
+              "Inverse of the basis matrix",
+              "matrix"
+            ]
+          ]
+        },
+        "equationWords": {
+          "\\bar c^T=c^T-c_B^TB^{-1}A=\\begin{bmatrix}0 & c_N^T-c_B^TB^{-1}N\\end{bmatrix}.": "\\text{reduced costs}=\\text{profits}-\\text{basic profits}\\times\\text{inverse basis}\\times\\text{all columns}=\\big[\\,0,\\ \\text{nonbasic profits}-\\text{basic profits}\\times\\text{inverse basis}\\times\\text{nonbasic columns}\\,\\big].",
+          "A(y-x)=Ay-Ax=b-b=0.": "\\text{columns}\\times(\\text{other plan}-\\text{tested plan})=\\text{RHS}-\\text{RHS}=0.",
+          "B(y_B-x_B)+N(y_N-x_N)=0\\quad\\Rightarrow\\quad y_B-x_B=-B^{-1}N(y_N-x_N).": "\\text{basis}\\times\\text{basic change}+\\text{other columns}\\times\\text{nonbasic change}=0\\ \\Rightarrow\\ \\text{basic change}=-\\text{inverse basis}\\times\\text{other columns}\\times\\text{nonbasic change}.",
+          "c^Ty-c^Tx=c_B^T(y_B-x_B)+c_N^T(y_N-x_N)=(c_N^T-c_B^TB^{-1}N)(y_N-x_N).": "\\text{profit gap}=\\text{basic profits}\\times\\text{basic change}+\\text{nonbasic profits}\\times\\text{nonbasic change}=\\text{nonbasic reduced costs}\\times\\text{nonbasic change}.",
+          "c^Ty-c^Tx=\\underbrace{(c_N^T-c_B^TB^{-1}N)}_{\\le0}\\,\\underbrace{y_N}_{\\ge0}\\le0.": "\\text{profit gap}=\\underbrace{\\text{nonbasic reduced costs}}_{\\le0}\\times\\underbrace{\\text{other plan's nonbasic values}}_{\\ge0}\\le0."
+        }
+      },
+      {
+        "id": "canonical-tableau",
+        "title": "Derive the canonical tableau and the reduced cost",
+        "body": "The tableau used for pivots is the same algebra written for a whole basis at once. Put the basic columns first and the nonbasic columns second. The first table below holds the profit row and the constraint rows exactly as the model gives them.\nStep 1. Multiply the constraint rows on the left by \\(B^{-1}\\). This does not change which plans satisfy them, because the step can be undone by multiplying by \\(B\\). The basic block becomes \\(B^{-1}B=I\\):\n$$B^{-1}Bx_B+B^{-1}Nx_N=B^{-1}b\\quad\\Longleftrightarrow\\quad x_B+B^{-1}Nx_N=B^{-1}b.$$\nStep 2. Clear the basic columns out of the profit row. Multiply the new constraint rows on the left by \\(-c_B^T\\) and add them to the profit row:\n$$Z-c_B^TB^{-1}b=0\\cdot x_B+(c_N^T-c_B^TB^{-1}N)\\,x_N.$$\nThe result is the canonical tableau: an identity under the basic variables, their values \\(B^{-1}b\\) in the value column, and the reduced costs in the profit row. At the basic solution \\(x_N=0\\), so the profit is \\(c_B^TB^{-1}b\\).\nThe same row follows directly from the definition of the reduced cost:\n$$\\bar c^T=c^T-c_B^TB^{-1}[B,\\ N]=[c_B^T,\\ c_N^T]-[c_B^T,\\ c_B^TB^{-1}N]=[0,\\ c_N^T-c_B^TB^{-1}N].$$\nThat is why the stopping rule reads the profit row: it is \\(\\bar c\\), and the previous lesson proved that \\(\\bar c\\le0\\) at a feasible basis means optimal.\nYou can build the tableau for any basis without pivoting. Pottery at B: \\(B=[A_1\\ A_2]=\\begin{pmatrix}1&2\\\\4&3\\end{pmatrix}\\), so \\(B^{-1}=\\begin{pmatrix}-3/5&2/5\\\\4/5&-1/5\\end{pmatrix}\\). Then \\(B^{-1}b=(24,8)^T\\). Because \\(N=[A_3\\ A_4]\\) is the identity, \\(B^{-1}N=B^{-1}\\). Finally \\(c_B^TB^{-1}=(40,50)B^{-1}=(16,6)\\), so the reduced costs of \\(x_3\\) and \\(x_4\\) are \\(-16\\) and \\(-6\\), and the profit is \\(40\\cdot24+50\\cdot8=1360\\). The last table shows the result; it equals the final pivot tableau.",
+        "sections": [
+          {
+            "title": "Check the sign convention before reading the profit row",
+            "origin": "Added for study · not written on the board",
+            "body": "These notes keep the profit row as \\(Z=Z_0+\\sum_j\\bar c_jx_j\\), so a positive entry means that variable can still raise profit, and the method stops when every entry is \\(\\le0\\). Some books store \\(-\\bar c\\) instead and stop when every entry is \\(\\ge0\\). Both are the same rule; only the sign of the stored row differs."
+          }
+        ],
+        "sources": [
+          "Board notes · latest simplex class, “Correctness of the simplex method” (10 supplied photos, received 1 December 2026; class date not confirmed)"
+        ],
+        "notation": {
+          "caption": "Symbols and units in this lesson",
+          "headers": [
+            "Symbol",
+            "Meaning in this lesson",
+            "Units / role"
+          ],
+          "rows": [
+            [
+              "\\(B,N\\)",
+              "Basis columns and the remaining columns of \\(A\\)",
+              "matrices"
+            ],
+            [
+              "\\(I\\)",
+              "Identity matrix: 1 on the diagonal, 0 elsewhere",
+              "matrix"
+            ],
+            [
+              "\\(x_B,x_N\\)",
+              "Basic and nonbasic variables",
+              "variable units"
+            ],
+            [
+              "\\(c_B,c_N\\)",
+              "Profit per unit of basic and nonbasic variables",
+              "dollars per unit"
+            ],
+            [
+              "\\(\\bar c\\)",
+              "Reduced costs (the canonical profit row)",
+              "dollars per unit"
+            ],
+            [
+              "\\(Z\\)",
+              "Profit",
+              "dollars per day"
+            ]
+          ]
+        },
+        "equationWords": {
+          "B^{-1}Bx_B+B^{-1}Nx_N=B^{-1}b\\quad\\Longleftrightarrow\\quad x_B+B^{-1}Nx_N=B^{-1}b.": "\\text{basic variables}+\\text{inverse basis}\\times\\text{other columns}\\times\\text{nonbasic variables}=\\text{inverse basis}\\times\\text{RHS}.",
+          "Z-c_B^TB^{-1}b=0\\cdot x_B+(c_N^T-c_B^TB^{-1}N)\\,x_N.": "\\text{profit}-\\text{profit of the basic solution}=0\\times\\text{basic variables}+\\text{nonbasic reduced costs}\\times\\text{nonbasic variables}.",
+          "\\bar c^T=c^T-c_B^TB^{-1}[B,\\ N]=[c_B^T,\\ c_N^T]-[c_B^T,\\ c_B^TB^{-1}N]=[0,\\ c_N^T-c_B^TB^{-1}N].": "\\text{reduced costs}=\\text{profits}-\\text{basic profits}\\times\\text{inverse basis}\\times\\text{all columns}=[\\,0,\\ \\text{nonbasic profits}-\\text{basic profits}\\times\\text{inverse basis}\\times\\text{nonbasic columns}\\,]."
+        },
+        "tables": [
+          {
+            "caption": "Start: the model as written",
+            "headers": [
+              "Row",
+              "Value",
+              "\\(x_B^T\\)",
+              "\\(x_N^T\\)"
+            ],
+            "rows": [
+              [
+                "Profit row",
+                "\\(Z\\)",
+                "\\(c_B^T\\)",
+                "\\(c_N^T\\)"
+              ],
+              [
+                "Constraint rows",
+                "\\(b\\)",
+                "\\(B\\)",
+                "\\(N\\)"
+              ]
+            ]
+          },
+          {
+            "caption": "Step 1: constraint rows multiplied by the inverse basis",
+            "headers": [
+              "Row",
+              "Value",
+              "\\(x_B^T\\)",
+              "\\(x_N^T\\)"
+            ],
+            "rows": [
+              [
+                "Profit row",
+                "\\(Z\\)",
+                "\\(c_B^T\\)",
+                "\\(c_N^T\\)"
+              ],
+              [
+                "Constraint rows",
+                "\\(B^{-1}b\\)",
+                "\\(I\\)",
+                "\\(B^{-1}N\\)"
+              ]
+            ]
+          },
+          {
+            "caption": "Step 2: the canonical tableau",
+            "headers": [
+              "Row",
+              "Value",
+              "\\(x_B^T\\)",
+              "\\(x_N^T\\)"
+            ],
+            "rows": [
+              [
+                "Profit row (reduced costs)",
+                "\\(Z-c_B^TB^{-1}b\\)",
+                "\\(0\\)",
+                "\\(c_N^T-c_B^TB^{-1}N\\)"
+              ],
+              [
+                "Constraint rows",
+                "\\(B^{-1}b\\)",
+                "\\(I\\)",
+                "\\(B^{-1}N\\)"
+              ]
+            ]
+          },
+          {
+            "caption": "Pottery at B, built straight from the inverse basis",
+            "headers": [
+              "Basic variable",
+              "Value",
+              "\\(x_1\\)",
+              "\\(x_2\\)",
+              "\\(x_3\\)",
+              "\\(x_4\\)"
+            ],
+            "rows": [
+              [
+                "\\(x_1\\)",
+                "24",
+                "1",
+                "0",
+                "-3/5",
+                "2/5"
+              ],
+              [
+                "\\(x_2\\)",
+                "8",
+                "0",
+                "1",
+                "4/5",
+                "-1/5"
+              ],
+              [
+                "Reduced cost; profit 1360",
+                "—",
+                "0",
+                "0",
+                "-16",
+                "-6"
               ]
             ]
           }

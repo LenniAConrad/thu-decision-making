@@ -5,7 +5,7 @@
   "description": "Introduction to Decision Making study companion with readings, board notes and exam review",
   "scripts": {
     "build": "node scripts/build-lecture-content.cjs --check && node scripts/build-practice-content.cjs --check && node build-site.cjs",
-    "test": "node scripts/build-lecture-content.cjs --check && node scripts/build-practice-content.cjs --check && node test-site.cjs && node test-numerics.cjs && node test-materials.cjs && node test-fidelity.cjs && node test-practice.cjs && node test-assignment6.cjs && node test-inline-math.cjs && node test-word-equations.cjs && node test-points-and-strategies.cjs && node test-board-exam.cjs"
+    "test": "node scripts/build-lecture-content.cjs --check && node scripts/build-practice-content.cjs --check && node test-site.cjs && node test-numerics.cjs && node test-materials.cjs && node test-fidelity.cjs && node test-practice.cjs && node test-assignment6.cjs && node test-inline-math.cjs && node test-word-equations.cjs && node test-points-and-strategies.cjs && node test-board-exam.cjs && node test-board-correctness.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0"

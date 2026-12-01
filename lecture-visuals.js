@@ -127,6 +127,46 @@ End</code></pre><a class="text-link" href="assets/examples/pottery.lp" download>
   'transport':()=>table('Shipping cost per TV ($)',['Warehouse','New York','Dallas','Detroit','Supply'],[['Cincinnati',16,18,11,300],['Atlanta',14,12,13,200],['Pittsburgh',13,15,17,200],['Demand',150,250,200,600]]),
   'production':()=>table('Derived six-week schedule (zero initial/terminal inventory)',['Week','Demand','Regular','Overtime','Ending inventory'],[[1,105,160,0,55],[2,170,160,0,45],[3,230,160,25,0],[4,180,160,20,0],[5,150,160,30,40],[6,250,160,50,0]]),
   'cash-flow':()=>figure('Cash flow under the stated timing convention',svg(`${line(60,220,580,220,'#198069')}${[0,1,2,3,4,5].map(i=>`<circle cx="${60+i*104}" cy="220" r="6" fill="#198069"/>${text(60+i*104,255,i<5?'Year '+(i+1):'End 5','middle')}`).join('')}<path d="M60 210 Q164 75 268 210" fill="none" stroke="#68419a" stroke-width="2"/>${text(164,125,'A₁ × 1.15','middle')}<path d="M164 205 Q320 -20 476 205" fill="none" stroke="#b45f29" stroke-width="2"/>${text(320,75,'C × 1.40','middle')}<path d="M268 210 Q424 50 580 210" fill="none" stroke="#68419a" stroke-width="2" stroke-dasharray="7 5"/>${text(510,90,'B × 1.25','middle')}${text(320,310,'D carries money one year forward at × 1.06','middle')}`, 'Reader timing convention: A1 matures at the start of year 3; C at the start of year 5; B at the end of year 5; D spans one year.',350),'Reader timing convention: D matures after one year and proceeds can be reinvested at year boundaries. An investment uses only cash already available.'),
+  'bases-as-points':()=>{
+   // Picture 1: (x2, x3) plane. Every variable equal to zero is a line; every basis is a crossing.
+   const X=v=>80+(v+4)/50*520,Y=v=>28+(44-v)/92*372;
+   const seg=(a,b,color,dash='',w=2.5)=>`<line x1="${X(a[0]).toFixed(1)}" y1="${Y(a[1]).toFixed(1)}" x2="${X(b[0]).toFixed(1)}" y2="${Y(b[1]).toFixed(1)}" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+   const dot=(p,open)=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="6" fill="${open?'#fff':'#ad4036'}" stroke="#ad4036" stroke-width="2.5"/>`;
+   const lab=(p,t,dx,dy,anchor='start')=>text((X(p[0])+dx).toFixed(1),(Y(p[1])+dy).toFixed(1),t,anchor);
+   let s='';
+   for(let v=-40;v<=40;v+=10)s+=line(X(-4),Y(v),X(46),Y(v),'#edf0f4')+text(X(-4)-8,Y(v)+6,v,'end');
+   for(let v=0;v<=40;v+=10)s+=line(X(v),Y(44),X(v),Y(-48),'#edf0f4')+text(X(v),Y(-48)+24,v,'middle');
+   s+=`<polygon points="${[[0,40],[0,10],[8,0],[20,0]].map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="#dcefe8" stroke="#198069" stroke-width="1.5"/>`;
+   s+=seg([-4,0],[46,0],'#758196')+seg([0,44],[0,-48],'#758196');
+   s+=seg([-2,44],[44,-48],'#68419a')+seg([-4,15],[46,-47.5],'#b45f29');
+   s+=seg([-4,13],[46,-24.5],'#198069','7 5',2)+seg([-4,9],[46,-28.5],'#ad4036','3 5',2);
+   const lead=(p,tx,ty)=>`<line x1="${X(p[0]).toFixed(1)}" y1="${Y(p[1]).toFixed(1)}" x2="${tx}" y2="${ty}" stroke="#97a3b3" stroke-width="1.2"/>`;
+   s+=lead([0,10],324,114)+lead([8,0],324,154)+lead([0,0],128,322);
+   for(const [p,open] of [[[0,40]],[[0,10]],[[8,0]],[[20,0]],[[0,0],true],[[40,-40],true]])s+=dot(p,open);
+   s+=lab([0,40],'O (0, 40) · Z = 0',12,6)+text(330,118,'C (0, 10) · Z = 1200')+text(330,158,'B (8, 0) · Z = 1360 · best')+lab([20,0],'A (20, 0) · Z = 1000',9,-16)+text(130,338,'D (0, 0) · Z = 1600 · infeasible')+lab([40,-40],'E (40, −40) · Z = 2000 · infeasible',-14,4,'end');
+   s+=text(X(46),Y(0)+26,'x₂ (mugs)','end')+text(X(0)+10,Y(44)+4,'x₃ (unused labor, hours)');
+   const plane=svg(s,'The x2-x3 plane. The feasible area has corners O (0,40), C (0,10), B (8,0) and A (20,0). D at the origin and E at (40,-40) are basic solutions outside it. Profit 1600 minus 30 x2 minus 40 x3 is highest at B, 1360.',450)
+    +`<div class="plot-legend"><span><i style="border-color:#68419a"></i>x₁ = 0: 2x₂ + x₃ = 40</span><span><i style="border-color:#b45f29"></i>x₄ = 0: 5x₂ + 4x₃ = 40</span><span><i style="border-color:#198069;border-top-style:dashed"></i>Z = 1200</span><span><i style="border-color:#ad4036;border-top-style:dashed"></i>Z = 1360 (best)</span><span><i style="border-color:#198069"></i>Feasible area</span></div>`;
+   // Picture 2: (x1, x2, x3) space in an oblique view; x4 = 120 - 4x1 - 3x2.
+   const P=(a,b,c)=>[250+8*b-5*a,250-5*c+2.6*a];
+   const pt=q=>P(...q).map(v=>v.toFixed(1)).join(',');
+   const seg3=(a,b,color,dash='',w=2.5)=>{const [x1,y1]=P(...a),[x2,y2]=P(...b);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;};
+   const lab3=(q,t,dx,dy,anchor='start')=>{const [x,y]=P(...q);return text((x+dx).toFixed(1),(y+dy).toFixed(1),t,anchor);};
+   const dot3=(q,open)=>{const [x,y]=P(...q);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${open?'#fff':'#ad4036'}" stroke="#ad4036" stroke-width="2.5"/>`;};
+   let t=seg3([0,0,0],[48,0,0],'#758196')+seg3([0,0,0],[0,46,0],'#758196')+seg3([0,0,0],[0,0,46],'#758196')+seg3([0,0,0],[0,0,-42],'#c3cad3','4 5',1.5);
+   t+=`<polygon points="${[[40,0,0],[0,20,0],[0,0,40]].map(pt).join(' ')}" fill="#f4eef9" stroke="#bca8d0" stroke-width="1.5"/>`;
+   t+=`<polygon points="${[[30,0,10],[24,8,0],[40,0,0]].map(pt).join(' ')}" fill="#f6dcd8" stroke="#ad4036" stroke-width="1" stroke-dasharray="4 4"/>`;
+   t+=`<polygon points="${[[0,0,40],[30,0,10],[24,8,0],[0,20,0]].map(pt).join(' ')}" fill="#dcefe8" stroke="#198069" stroke-width="2"/>`;
+   t+=seg3([30,0,0],[0,40,0],'#b45f29','7 5',2)+seg3([30,0,0],[30,0,10],'#b45f29','7 5',2);
+   t+=seg3([40,0,0],[0,32,0],'#68419a','3 5',2)+seg3([0,20,0],[0,40,-40],'#c3cad3','4 5',1.5);
+   for(const [q,label,dx,dy,anchor,open] of [[[0,0,40],'O (0, 0, 40)',12,2],[[0,20,0],'A (0, 20, 0)',10,-12],[[24,8,0],'B (24, 8, 0) best',12,26],[[30,0,10],'C (30, 0, 10)',12,-12],[[40,0,0],'D (40, 0, 0) infeasible',10,30,'start',true],[[0,40,-40],'E (0, 40, −40) infeasible',-12,-10,'end',true]])t+=dot3(q,open)+lab3(q,label,dx,dy,anchor||'start');
+   t+=lab3([48,0,0],'x₁',4,24)+lab3([0,46,0],'x₂',4,-8)+lab3([0,0,46],'x₃',10,6)+lab3([16,19.2,0],'Z = 1600',6,22)+lab3([0,40,0],'clay wall',-10,30,'end');
+   const space=svg(t,'Oblique 3-D view of x1, x2, x3. The labor plane is a triangle with corners (40,0,0), (0,20,0) and (0,0,40). The clay wall 4x1 + 3x2 = 120 cuts off the corner around D (40,0,0), leaving the feasible region O, A, B, C. E (0,40,-40) lies below the floor. The floor line where profit is 1600 runs from D to (0,32,0) and misses the feasible region.',470)
+    +`<div class="plot-legend"><span><i style="border-color:#198069"></i>Feasible part of the labor plane</span><span><i style="border-color:#ad4036;border-top-style:dashed"></i>Corner cut off by clay</span><span><i style="border-color:#b45f29;border-top-style:dashed"></i>Clay wall 4x₁ + 3x₂ = 120</span><span><i style="border-color:#68419a;border-top-style:dashed"></i>40x₁ + 50x₂ = 1600 on the floor</span></div>`;
+   return figure('Picture 1: all six bases in the (x₂, x₃) plane',plane,'Each basis is the crossing of two lines where a variable equals zero. Filled dots are feasible corners; open dots break a limit. Redrawn from the board with exact positions and corrected labels.')
+    +figure('Picture 2: the same points in (x₁, x₂, x₃) space',space,'Oblique view, not to scale in depth. The clay wall removes the corner D, so the feasible region is O–A–B–C. Redrawn from the board.');
+  },
+  'practice-small-lp':()=>figure('Comparison graph: tables and chairs',plot({label:'Feasible region with corners (0,0), (0,2), (3,1) and (4,0). The best corner is (4,0) with profit 12. The basic solutions (6,0) and (0,4) lie outside.',xmax:7.5,ymax:5,xlabel:'Tables per day · x₁',ylabel:'Chairs per day · x₂',polygon:[[0,0],[0,2],[3,1],[4,0]],curves:[{name:'Wood: x₁ + x₂ = 4',fn:x=>4-x},{name:'Labor: x₁ + 3x₂ = 6',fn:x=>(6-x)/3},{name:'Best profit line 3x₁ + 2x₂ = 12',fn:x=>(12-3*x)/2,dash:'7 5'}],points:[{x:0,y:0,label:'0'},{x:0,y:2,label:'Z = 4'},{x:3,y:1,label:'Z = 11',dy:-14},{x:4,y:0,label:'Z = 12 best',dx:-8,dy:-14,anchor:'end'},{x:6,y:0,label:'(6, 0) infeasible',dx:0,dy:-14,anchor:'middle'},{x:0,y:4,label:'(0, 4) infeasible'}]}),'Filled region: feasible plans. Every basic solution is a crossing of two boundary lines or axes.'),
   'dea':()=>table('School inputs and outputs',['School','Teacher/student','Funds/student','Parent education','Reading','Math','History'],[['Alton',.06,260,11.3,86,75,71],['Beeks',.05,320,10.5,82,72,67],['Carey',.08,340,12,81,79,80],['Delancey',.06,460,13.1,81,73,69]])
  };
  return {html:id=>content[id]?.()||'',plot,figure,table,potteryPlot,pricingStrategies};
