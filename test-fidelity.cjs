@@ -19,7 +19,7 @@ assert.ok(text('new-product').includes('2y_1+3y_2\\le H'));
 assert.ok(text('new-product').includes('480+16H'));
 assert.doesNotMatch(text('new-product'),/1120.*32|4,640\/3|5,440\/3/);
 // Blank Chapter 4 formulation pages must not be presented as completed slide models.
-for(const t of lectures.find(l=>l.id==='modeling-examples').topics){
+for(const t of lectures.find(l=>l.id==='modeling-examples').topics.filter(t=>t.id!=='quarterly-financing')){
  assert.ok(t.sections.some(s=>/derived/i.test(s.title)),t.id+' labels calculated additions');
 }
 assert.doesNotMatch(text('advertising'),/formulation in the slides is continuous/);

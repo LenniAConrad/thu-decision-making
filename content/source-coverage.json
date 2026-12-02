@@ -2224,7 +2224,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-02.png",
@@ -2241,7 +2241,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-03.png",
@@ -2257,7 +2257,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-04.png",
@@ -2273,7 +2273,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-05.png",
@@ -2289,7 +2289,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-06.jpg",
@@ -2304,7 +2304,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-07.png",
@@ -2319,7 +2319,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-08.png",
@@ -2334,7 +2334,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-09.jpg",
@@ -2349,7 +2349,7 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     },
     {
       "file": "board-2026-12-01-10.jpg",
@@ -2364,10 +2364,410 @@
         }
       ],
       "kind": "board-photo",
-      "context": "Supplied photo of the latest simplex class (received 1 December 2026; class date not confirmed). The photo is not part of this repository or the site; only recreated explanations and figures are published. Several views overlap."
+      "context": "Photo of the late-November class on bases and the optimality test. Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "Assignment7_Answer.pdf",
+      "sha256": "2dce729ad043b49e1d6ea2aa98d27bb61b94edd638401d7435df997e0429a008",
+      "pageCount": 4,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "a7-three-products",
+            "a7-workshops"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "a7-three-products",
+            "a7-workshops"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "a7-three-products",
+            "a7-workshops"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "a7-three-products",
+            "a7-workshops"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "quiz_1 (1).pdf",
+      "sha256": "2ee9b9323cb2577fcc565354d372f89fd122e6c552c4304a42b75c175dea3d83",
+      "pageCount": 4,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "quiz-1-production"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "quiz-1-production"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "quiz-1-production"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "quiz-1-production"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Problem_Set_8.pdf",
+      "sha256": "b8247334661411e9797fbb8c03628139375e7e8999310d13ce2c4e48fd5988f9",
+      "pageCount": 6,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "ps8-rank-and-bases",
+            "rank-and-basis"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "ps8-rank-and-bases",
+            "rank-and-basis"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "ps8-rank-and-bases",
+            "rank-and-basis"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "ps8-rank-and-bases",
+            "rank-and-basis"
+          ]
+        },
+        {
+          "page": 5,
+          "topicIds": [
+            "ps8-rank-and-bases",
+            "rank-and-basis"
+          ]
+        },
+        {
+          "page": 6,
+          "topicIds": [],
+          "context": "Problem 3 asks each student to choose the midterm weight; not course content."
+        }
+      ]
+    },
+    {
+      "file": "quiz_2.pdf",
+      "sha256": "36f1c3aa6cdaf791bcad75599238ef34566b6affc6d4e1b8fcc8e37f164ede3e",
+      "pageCount": 2,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "quiz-2-farm"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "quiz-2-farm"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "idm.pdf",
+      "sha256": "3fe43d8f293640cbe3dc3444abd28d601876f7895037e222b34ee91998123fff",
+      "pageCount": 5,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "ps9-inverse-and-bfs",
+            "basic-solutions"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "ps9-inverse-and-bfs",
+            "basic-solutions"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "ps9-inverse-and-bfs",
+            "basic-solutions"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "ps9-inverse-and-bfs",
+            "basic-solutions"
+          ]
+        },
+        {
+          "page": 5,
+          "topicIds": [
+            "ps9-inverse-and-bfs",
+            "basic-solutions"
+          ]
+        }
+      ],
+      "context": "Problem Set 9, due 1 December 2026."
+    },
+    {
+      "file": "Answer-computer-versionA.pdf",
+      "sha256": "c1c03b433134df4704aae293518c91006a610f98a405037947d2ecbef7fc8cff",
+      "pageCount": 5,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "midterm-transport",
+            "midterm-financing",
+            "quarterly-financing"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "midterm-transport",
+            "midterm-financing",
+            "quarterly-financing"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "midterm-transport",
+            "midterm-financing",
+            "quarterly-financing"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "midterm-transport",
+            "midterm-financing",
+            "quarterly-financing"
+          ]
+        },
+        {
+          "page": 5,
+          "topicIds": [
+            "midterm-transport",
+            "midterm-financing",
+            "quarterly-financing"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Answer-written.pdf",
+      "sha256": "95b661ddf665c3404eab03294fafddd1427c88af4d4e2ea1507bf763536c5706",
+      "pageCount": 5,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "midterm-feed",
+            "midterm-studio"
+          ]
+        },
+        {
+          "page": 2,
+          "topicIds": [
+            "midterm-feed",
+            "midterm-studio"
+          ]
+        },
+        {
+          "page": 3,
+          "topicIds": [
+            "midterm-feed",
+            "midterm-studio"
+          ]
+        },
+        {
+          "page": 4,
+          "topicIds": [
+            "midterm-feed",
+            "midterm-studio"
+          ]
+        },
+        {
+          "page": 5,
+          "topicIds": [
+            "midterm-feed",
+            "midterm-studio"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "board-2026-12-02-01.png",
+      "sha256": "ca11d640b13b2b3ab94e8fc594c9e1f366139cbe3945effbf30b61fb7f27297f",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "tableau-from-a-basis"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-02.png",
+      "sha256": "3a18e6c464c3ac11450cc1475f800faa093ad307bd1d8b103014265ef96eb2d5",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "minimization"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-03.png",
+      "sha256": "c474204e37a9f76ea68e0b999ab4f0d74f5229bffb97aaaecf9e10c3a56d93b3",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "minimization"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-04.png",
+      "sha256": "0e3c11300a54530e91fb816799e6bff0a820be04f8f2e250ee11b33a534f662a",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "minimization"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-05.png",
+      "sha256": "72f4bc991c7b25307d53cd52267ceb415066b80faabe001ec6a221bad03f81e7",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "big-m"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-06.png",
+      "sha256": "0e6d9a7636f93a064e913d37fd7814d096473f68150503ac41c5941857b1a12f",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "big-m"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-07.png",
+      "sha256": "ffe8c8f851de454810d1af6a999c00274142b23dd0b722dc9574d24bdd093ae6",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "big-m",
+            "infeasible-unbounded"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-08.png",
+      "sha256": "aa0a3f39e146c0395b834115e14b84995b3e8e1aea5619f2984dc2dafeaf5233",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "infeasible-unbounded"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
+    },
+    {
+      "file": "board-2026-12-02-09.png",
+      "sha256": "a88c18500d144830a7aad200b41dacbfe1493748273c3594b94f80b73b75ba49",
+      "pageCount": 1,
+      "pages": [
+        {
+          "page": 1,
+          "topicIds": [
+            "infeasible-unbounded"
+          ]
+        }
+      ],
+      "kind": "board-photo",
+      "context": "Photo of the 2 December 2026 class (slides and blackboard). Not part of this repository or the site; only the rewritten explanations are published. Several photos overlap."
     }
   ],
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "supplementalFiles": [
     {
       "file": "Midterm Exam.zip",

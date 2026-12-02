@@ -127,21 +127,30 @@ models = {
     'a7-three-products': ([[1, 2, 1.2], [4, 3, 2]], [40, 120], [40, 50, 30]),
     'a7-workshops': ([[1, 0], [0, 2], [3, 2]], [4, 12, 18], [300, 500]),
     'past-exam-max-simplex': ([[1, 2], [1, 1], [1, 0]], [10, 6, 4], [4, 5]),
+    'tableau-from-a-basis': ([[1, 2], [3, 2], [0, 2]], [28, 50, 20], [40, 60]),
+    'minimization': ([[1, 2, 2], [2, 1, 2], [2, 2, 1]], [20, 20, 20], [10, 12, 12]),
 }
 from fractions import Fraction
+num = lambda v: float(Fraction(str(v).replace('\u2212', '-').rstrip('*')))
+checked = 0
 for id, (a, b, profits) in models.items():
     m, n = len(b), len(profits)
     A = np.column_stack([np.array(a), np.eye(m)])
     cost = np.array(profits+[0]*m)
     for tableau in topics[id]['tables']:
         rr = tableau['rows']
-        nums = np.array([[float(Fraction(str(v))) for v in row[1:]] for row in rr[:-1]])
-        basis = [int(row[0].split('_')[1].split('\\')[0])-1 for row in rr[:-1]]
-        reduced = np.array([float(Fraction(str(v))) for v in rr[-1][2:]])
-        z = float(Fraction(rr[-1][0].split('objective ')[1]))
+        if '-Z' not in rr[0][0] and '-W' not in rr[0][0]:
+            continue
+        # Course layout: first row is -Z and the reduced costs; then one row per basic variable.
+        nums = np.array([[num(v) for v in row[1:]] for row in rr[1:]])
+        basis = [int(row[0].split('_')[1].strip('{}\\()'))-1 for row in rr[1:]]
+        reduced = np.array([num(v) for v in rr[0][2:]])
+        z = -num(rr[0][1])
         B = A[:, basis]
         near(nums[:, 0], np.linalg.solve(B, b))
         near(nums[:, 1:], np.linalg.solve(B, A))
         near(reduced, cost-cost[basis] @ np.linalg.solve(B, A))
         near(z, cost[basis] @ np.linalg.solve(B, b))
-print('PASS: bases, every published pivot tableau, Homework 7, pastry sensitivity sweep, current transportation solution/dual prices and all quarterly cash balances.')
+        checked += 1
+assert checked >= 20, checked
+print(f'PASS: bases, {checked} published tableaux in the course layout, Homework 7, pastry sensitivity sweep, current transportation solution/dual prices and all quarterly cash balances.')

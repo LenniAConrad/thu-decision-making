@@ -60,7 +60,13 @@
     "past-exam-cakes",
     "past-exam-max-simplex",
     "past-exam-min-simplex",
-    "past-exam-formulation"
+    "past-exam-formulation",
+    "tableau-from-a-basis",
+    "minimization",
+    "big-m",
+    "infeasible-unbounded",
+    "midterm-feed",
+    "midterm-studio"
   ],
   "findings": [
     {

@@ -4,15 +4,25 @@ A student-built study companion for **Introduction to Decision Making (70160513-
 
 **[Open the study website](https://lenniaconrad.github.io/thu-decision-making/)** · [Read the lectures](https://lenniaconrad.github.io/thu-decision-making/lectures.html) · [Practice with hints](https://lenniaconrad.github.io/thu-decision-making/practice.html)
 
-The reader follows the white, purple and teal design of the Intro to AI and EEE companions. It contains 78 topics in eight reading sections: foundations and airline pricing; LP formulation and geometry; sensitivity analysis; simplex and bases; computer solution; modeling examples; assignment practice; and exam review. The course materials index links all four chapters, the COPT practical tutorial, all seven problem sets, board notes, exam models and the available official answer keys. Repeated Chapter 2 material is consolidated.
+The reader follows the white, purple and teal design of the Intro to AI and EEE companions. It contains 88 topics in eight reading sections: foundations and airline pricing; LP formulation and geometry; sensitivity analysis; simplex and bases; computer solution; modeling examples; assignment practice; and exam review. The course materials index links all four chapters, the COPT practical tutorial, all nine problem sets, both in-class quizzes, class notes, the midterm with its official answers and the available official answer keys. Repeated Chapter 2 material is consolidated.
 
 - Reflowed explanations, equations, worked examples and native HTML/SVG graphs. No embedded slides or copied teaching images.
 - Experiments for break-even, airline fares, feasible production, objective coefficients and labor availability.
 - Search (including Homework/Assignment aliases), direct links, whole-section reading and printing, keyboard navigation, and controls retained within the current browser tab.
 - Accessible source-data tables, selectable LP/command/Python examples, downloadable COPT scripts, and native feasible-region graphs for the graphical assignments.
-- Practice for every lecture section: 39 exercises covering all seven homework sets plus board-note, exam and solver examples, three progressive hints each, a private working area, hidden comparison solutions, checklists and graphical comparisons where relevant.
+- Practice for every lecture section: 52 exercises covering Homework 1–9, both quizzes, class examples, both midterm parts and solver examples, three progressive hints each, a private working area, hidden comparison solutions, checklists and graphical comparisons where relevant.
 - Session-only reading and practice state. No account, analytics, completion dashboard or permanent progress record. Working notes stay in the current browser tab; nothing is submitted.
 - Lecturer portrait and official profile links, with image provenance in `assets/ATTRIBUTIONS.json`.
+
+## 2 December update
+
+Rewrote everything from just before the midterm onwards so that a beginner can learn from it: standard form, simplex by algebra and by tableau, matrices, rank and bases, basic feasible solutions, bases as points, the optimality test and the canonical tableau. The lessons now teach directly in plain language (idea, one fully worked example, method, common mistakes, check question) instead of describing where each note came from. All tableaux use the course layout: −Z in the top-left cell, reduced costs in the top row, pivot marked with *.
+
+Added the 2 December class (9 photos, kept private): building the tableau for a given basis, minimization problems, the Big M method with artificial variables, and how the tableau shows an infeasible or unbounded problem. Four new lessons and four practice questions.
+
+Added Homework 8 (rank and bases), Homework 9 (inverse of a basis, basic solutions, the reduced-cost formula) and both in-class quizzes (18 and 25 November) as lessons with practice. Homework 7 now follows its official answers. The midterm review now follows the official midterm answers, including the two written problems (feed mix and studio packages, with figures). The 2025 paper's minimum problem is solved with Big M. Generic practice hints were replaced with three problem-specific hints each.
+
+Every number was recomputed independently with exact fractions, SymPy and HiGHS. `scripts/audit-board-exam.py` now checks every published tableau in the course layout against B⁻¹ of its basis. Desktop and 390 px mobile layouts were checked headlessly.
 
 ## 1 December update
 
@@ -87,7 +97,7 @@ node scripts/build-practice-content.cjs
 
 Practice questions live in `content/practice.json`; `practice-index.js` contains only lightweight reader links, while `practice-content.js` loads full exercises on the practice page. Homework wording is restated from the course files; added hints and solver exercises are labeled. Official answer keys are distinguished from independently derived answers, and expected Excel values do not pretend an actual workbook was run.
 
-The DOM tests cover all 78 topics and 39 practice exercises, source tables, code blocks, downloads, material-index routes, privacy exclusions, and source-page coverage, visible-source fidelity regressions, and lecture audit coverage, as well as the existing controls and print lifecycle. Practice tests exercise progressive hints, hidden solutions, graphs, comparison checks, notes, reset, session restoration, blocked storage, invalid routes and lecture entry points. They do not replace a browser rendering engine. Browser layout and actual print-dialog rendering were not visually tested in this environment because no browser surface was available.
+The DOM tests cover all 88 topics and 52 practice exercises, source tables, code blocks, downloads, material-index routes, privacy exclusions, and source-page coverage, visible-source fidelity regressions, and lecture audit coverage, as well as the existing controls and print lifecycle. Practice tests exercise progressive hints, hidden solutions, graphs, comparison checks, notes, reset, session restoration, blocked storage, invalid routes and lecture entry points. They do not replace a browser rendering engine. Browser layout and actual print-dialog rendering were not visually tested in this environment because no browser surface was available.
 
 Only an explicit allowlist of runtime files is copied into `.build/site`. Built HTML references content-hashed script/style URLs so a refreshed page loads the corrected course content rather than reusing an older cached bundle. GitHub Actions runs the checks and publishes successful `main` builds to GitHub Pages. Source PDFs, local review images and test dependencies are not deployed.
 

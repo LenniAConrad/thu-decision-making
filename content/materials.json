@@ -1,5 +1,5 @@
 {
-  "updated": "1 December 2026",
+  "updated": "2 December 2026",
   "items": [
     {
       "id": "chapter-1",
@@ -253,13 +253,13 @@
     },
     {
       "id": "board-pre-midterm",
-      "title": "Early November board notes: standard form and simplex",
-      "label": "Board notes · before midterm",
+      "title": "Class notes before the midterm: standard form and simplex",
+      "label": "Class notes · early November",
       "group": "Board notes and exam review",
       "files": [
-        "Board notes · pre-midterm class, early November 2026 (12 supplied photos; exact class date not recorded)"
+        "Class notes, early November 2026"
       ],
-      "description": "The pottery model in equality standard form, both algebraic paths and all tableau pivots, recreated from 12 supplied photos.",
+      "description": "Standard form, the pottery model solved by the dictionary method, and the same pivots in tableaux.",
       "links": [
         {
           "title": "Read standard form and simplex",
@@ -269,13 +269,13 @@
     },
     {
       "id": "board-today",
-      "title": "18 November board notes: quarterly cash flow and bases",
-      "label": "Board notes · 18 November",
+      "title": "Class notes, 18 November: matrices, rank and bases",
+      "label": "Class notes · 18 November",
       "group": "Board notes and exam review",
       "files": [
-        "Board notes · 18 November 2026 (8 supplied photos)"
+        "Class notes, 18 November 2026"
       ],
-      "description": "Loan and deposit timing, net interest, matrix notation, Gaussian elimination, full-rank bases and basic/nonbasic variables. Recreated from 8 supplied photos.",
+      "description": "Loans and deposits over four quarters, the model in matrix form, row operations and rank, bases and basic variables.",
       "links": [
         {
           "title": "Quarterly financing",
@@ -289,13 +289,13 @@
     },
     {
       "id": "board-correctness",
-      "title": "Latest board notes: why the simplex method is correct",
-      "label": "Board notes · latest class",
+      "title": "Class notes, late November: why the simplex method is correct",
+      "label": "Class notes · late November",
       "group": "Board notes and exam review",
       "files": [
-        "Board notes · latest simplex class (10 supplied photos, received 1 December 2026; class date not confirmed)"
+        "Class notes, late November 2026"
       ],
-      "description": "All six pottery bases drawn as points in two pictures, the optimality theorem with its proof, and the canonical tableau with the reduced cost. Board slips about the infeasible points D and E are corrected; the wiped table of bases is recalculated. Three new practice questions with hints.",
+      "description": "Every basis drawn as a point of the pottery model, the optimality test with its proof, and the canonical tableau with reduced costs. Three practice questions with hints.",
       "links": [
         {
           "title": "Every basis is a point",
@@ -316,14 +316,43 @@
       ]
     },
     {
+      "id": "board-2026-12-02",
+      "title": "Class notes, 2 December: minimization, Big M, infeasible and unbounded",
+      "label": "Class notes · 2 December",
+      "group": "Board notes and exam review",
+      "files": [
+        "Class notes, 2 December 2026"
+      ],
+      "description": "Building the tableau for a given basis, minimization problems, the Big M method with artificial variables, and how the tableau shows that a problem is infeasible or unbounded. Four practice questions with hints.",
+      "links": [
+        {
+          "title": "Build the tableau for a given basis",
+          "href": "lectures.html#simplex/tableau-from-a-basis"
+        },
+        {
+          "title": "Minimization problems",
+          "href": "lectures.html#simplex/minimization"
+        },
+        {
+          "title": "Big M",
+          "href": "lectures.html#simplex/big-m"
+        },
+        {
+          "title": "Infeasible and unbounded problems",
+          "href": "lectures.html#simplex/infeasible-unbounded"
+        }
+      ]
+    },
+    {
       "id": "homework-7",
-      "title": "Homework 7: algebraic and tableau simplex",
-      "label": "Problem set · final-exam material",
+      "title": "Homework 7: simplex by algebra and by tableau",
+      "label": "Problem set · official answers",
       "group": "Assignments and answer keys",
       "files": [
-        "Assignment7.pdf"
+        "Assignment7.pdf",
+        "Assignment7_Answer.pdf"
       ],
-      "description": "Three-product pottery and the three-workshop model. Standard form, algebraic dictionaries and complete tableaux. Due 17 November; excluded from the midterm and included in the final according to the handout. Solutions here are independently derived.",
+      "description": "A third pottery product and a model with three limits, solved step by step following the official answers. Final-exam material.",
       "links": [
         {
           "title": "Three-product pottery",
@@ -340,35 +369,114 @@
       ]
     },
     {
+      "id": "homework-8",
+      "title": "Homework 8: rank and bases",
+      "label": "Problem set · worked solutions",
+      "group": "Assignments and answer keys",
+      "files": [
+        "Problem_Set_8.pdf"
+      ],
+      "description": "Gaussian elimination and rank of four matrices, and every basis of a small workshop model. Final-exam material.",
+      "links": [
+        {
+          "title": "Read Homework 8",
+          "href": "lectures.html#assignments/ps8-rank-and-bases"
+        },
+        {
+          "title": "Try Homework 8 with hints",
+          "href": "practice.html#simplex/ps8-p1-ranks"
+        }
+      ]
+    },
+    {
+      "id": "homework-9",
+      "title": "Homework 9: inverse of a basis and basic solutions",
+      "label": "Problem set · worked solutions",
+      "group": "Assignments and answer keys",
+      "files": [
+        "idm.pdf"
+      ],
+      "description": "The inverse by row operations, all bases and basic solutions, and the simplex tableau checked against the reduced-cost formula. Final-exam material.",
+      "links": [
+        {
+          "title": "Read Homework 9",
+          "href": "lectures.html#assignments/ps9-inverse-and-bfs"
+        },
+        {
+          "title": "Try Homework 9 with hints",
+          "href": "practice.html#simplex/ps9-p1-bases-and-plots"
+        }
+      ]
+    },
+    {
+      "id": "quizzes",
+      "title": "In-class quizzes, 18 and 25 November",
+      "label": "Quizzes · official answers",
+      "group": "Assignments and answer keys",
+      "files": [
+        "quiz_1 (1).pdf",
+        "quiz_2.pdf"
+      ],
+      "description": "Quiz 1: a factory with three machines, from formulation to the optimal tableau. Quiz 2: a farm model and which sets of columns form a basis.",
+      "links": [
+        {
+          "title": "Quiz 1",
+          "href": "lectures.html#assignments/quiz-1-production"
+        },
+        {
+          "title": "Quiz 2",
+          "href": "lectures.html#assignments/quiz-2-farm"
+        },
+        {
+          "title": "Practice both quizzes",
+          "href": "practice.html#simplex/quiz1-production"
+        }
+      ]
+    },
+    {
       "id": "midterm-current",
-      "title": "Completed midterm: released solution models",
-      "label": "Released exam solutions",
+      "title": "Midterm with official answers",
+      "label": "Midterm · official answers",
       "group": "Board notes and exam review",
       "files": [
+        "Answer-computer-versionA.pdf",
+        "Answer-written.pdf",
         "Midterm Exam.zip · Q1_transportation.xlsx",
         "Midterm Exam.zip · Q2_cashflow.lp"
       ],
-      "description": "Transportation with delivery losses and retained stock, plus quarterly financing. Readable models are reconstructed from released files; no separate current-year question paper was found in the synced inventory.",
+      "description": "Computer part: transportation with damaged sets and a stock rule (Excel), and a four-quarter cash-flow plan (COPT). Written part: Problem 3, the cheapest feed mix by graph, and Problem 4, the studio plan with the shadow price of licensing. Taught step by step from the official answers.",
       "links": [
         {
-          "title": "Transportation solution and sensitivity",
+          "title": "Transportation",
           "href": "lectures.html#exam-review/midterm-transport"
         },
         {
-          "title": "Cash-flow solution",
-          "href": "lectures.html#modeling-examples/quarterly-financing"
+          "title": "Cash flow",
+          "href": "lectures.html#exam-review/midterm-financing"
+        },
+        {
+          "title": "Feed mix by graph",
+          "href": "lectures.html#exam-review/midterm-feed"
+        },
+        {
+          "title": "Studio plan and licensing",
+          "href": "lectures.html#exam-review/midterm-studio"
+        },
+        {
+          "title": "Practice the midterm with hints",
+          "href": "practice.html#exam-review"
         }
       ]
     },
     {
       "id": "midterm-2025",
       "title": "Older practice exam · 5 November 2025",
-      "label": "Older paper · independently derived answers",
+      "label": "Older paper · worked solutions",
       "group": "Board notes and exam review",
       "files": [
         "正式.pdf"
       ],
-      "description": "Pastry sensitivity, maximum and minimum simplex, nutrition and portfolio formulation. Explicitly dated 2025; kept distinct from the recently completed midterm.",
+      "description": "Last year’s midterm: cake sensitivity, simplex for a maximum, a minimum solved with Big M, and two formulation questions.",
       "links": [
         {
           "title": "Read the older exam with solutions",
@@ -381,5 +489,5 @@
       ]
     }
   ],
-  "status": "The midterm is complete. New board notes prove why the simplex method stops at the optimum; Homework 7 is final-exam material."
+  "status": "The midterm is done and its official answers are in the exam review. The class notes up to 2 December (Big M, minimization, infeasible and unbounded problems) and Homework 7–9 with both quizzes are final-exam material."
 }

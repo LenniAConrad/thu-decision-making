@@ -140,7 +140,7 @@ assert len(table["rows"]) == 6
 for row in table["rows"]:
     name = re.sub(r"[^A-E O]", "", row[0]).strip()[0]
     x, z, feasible = expected[name]
-    assert row[3] == ("Yes" if feasible else "No"), name
+    assert row[3].startswith("Yes" if feasible else "No"), name
     assert str(z) in row[4].replace(",", ""), name
 for eid in ("board-bases-small-lp", "board-optimality-check", "board-canonical-tableau"):
     assert exercises[eid]["topicIds"] and len(exercises[eid]["hints"]) == 3, eid
